@@ -1,6 +1,6 @@
 name: CI
 
-# Checks and tests the game with the NSGo and game toolchains on GitHub-hosted runners: Linux runs the checks, the headless tests and the other targets' compile checks, and keeps the web build within its size budget; macOS checks the Apple targets and runs the tests there too.
+# Checks and tests the game with the NSGo and game toolchains on GitHub-hosted runners: Linux runs the checks, the headless tests and the other targets' compile checks, and keeps the web build within its size budget and the WeChat mini game within WeChat's package limits; macOS checks the Apple targets and runs the tests there too.
 on:
   push:
     branches:
@@ -71,6 +71,63 @@ jobs:
         run: |
           set -o pipefail
           go tool game size -kind wasm -budget benchmarks/web-budget.json -markdown | tee -a "$GITHUB_STEP_SUMMARY"
+
+  minigame:
+    name: WeChat mini game
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: Check the mini game target
+        run: go tool nsgo check -target minigame_wechat
+      # nsgo build refuses a package past WeChat's limits itself; this step says so again from the files, so the job fails even if the build's own check changes, and reports each package's size.
+      - name: Build the mini game and keep it within WeChat's package limits
+        run: |
+          set -euo pipefail
+          trap 'rm -rf .sizecheck-minigame' EXIT
+          go tool nsgo build -target minigame_wechat -output .sizecheck-minigame
+          pkg=.sizecheck-minigame/releases/minigame/wechat
+          if [ ! -f "$pkg/game.json" ]; then
+            echo "no mini game package produced" >&2
+            exit 1
+          fi
+          size() { find "$@" -type f -print0 | xargs -0 -r stat -c %s | awk '{ s += $1 } END { print s + 0 }'; }
+          mib() { awk -v b="$1" 'BEGIN { printf "%.2f MiB", b / 1048576 }'; }
+          # WeChat holds the main package to 4 MB and the whole game to 30 MB, and puts no limit on an ordinary subpackage: https://developers.weixin.qq.com/minigame/dev/guide/base-ability/subPackage/useSubPackage.html
+          main_limit=$((4 << 20))
+          total_limit=$((30 << 20))
+          total=$(size "$pkg")
+          main=$(find "$pkg" -type f ! -path "$pkg/nsgo-app/*" ! -path "$pkg/subpackages/*" -print0 | xargs -0 stat -c %s | awk '{ s += $1 } END { print s + 0 }')
+          {
+            echo "## WeChat mini game"
+            echo
+            echo "| Package | Size | Limit |"
+            echo "| --- | ---: | ---: |"
+            echo "| Main | $(mib "$main") | $(mib "$main_limit") |"
+            echo "| nsgo-app (the WebAssembly) | $(mib "$(size "$pkg/nsgo-app")") | |"
+            for d in "$pkg"/subpackages/*/; do
+              echo "| $(basename "$d") | $(mib "$(size "$d")") | |"
+            done
+            echo "| Total | $(mib "$total") | $(mib "$total_limit") |"
+            echo
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$main" -gt "$main_limit" ]; then
+            echo "::error::the main package is $(mib "$main"), past WeChat's $(mib "$main_limit")"
+            exit 1
+          fi
+          if [ "$total" -gt "$total_limit" ]; then
+            echo "::error::the mini game is $(mib "$total"), past WeChat's $(mib "$total_limit")"
+            exit 1
+          fi
 
   macos:
     name: macOS

@@ -208,6 +208,8 @@ func (g *orbitGame) setupResult() {
 		if gh := button(b, "result_github"); gh != nil {
 			gh.TextDrawer = g.drawGitHubText
 			gh.FrameDrawer = drawGitHubFrame
+			// A mini game cannot open an outside address, and WeChat's review refuses a game that shows one, so the button and the address on it are left out there.
+			gh.Hidden = miniGame
 		}
 	}
 }

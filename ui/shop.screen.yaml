@@ -3,16 +3,17 @@ version: 1
 name: Shop
 designWidth: 640
 designHeight: 360
+orientation: landscape
 nodes:
   - id: shop_panel
     type: vbox
     anchor: center
     padding:
-      top: 12
+      top: 8
       right: 18
-      bottom: 14
+      bottom: 10
       left: 18
-    spacing: 6
+    spacing: 5
     background: '#101a33f2'
     cornerRadius: 16
     children:

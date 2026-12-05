@@ -12,7 +12,7 @@ import (
 // sendTimeout bounds a request whose context has no deadline, as the native client's timeout does.
 const sendTimeout = 15 * time.Second
 
-// send makes one request with the browser's fetch and returns the answer's status and body, at most maxBody bytes of it. Go's net/http client would do the same through fetch, but linking its transport adds about 4.5 MiB to the game's WebAssembly, past its size budget (see the report on nsgo-dev/game and nsgo-dev/nsgo).
+// send makes one request with the browser's fetch and returns the answer's status and body, at most maxBody bytes of it. Go's net/http client would do the same through fetch, but linking its transport adds about 4.5 MiB to the game's WebAssembly, past its size budget (see the report on nsgo-dev/game and nsgo-dev/nsgo). A mini game has no fetch of its own: NSGo puts fetch and AbortController over the host's request on the global Go runs in, and a server whose domain is not on the game's allow-list rejects with the host's message (request:fail url not in domain list), which the game takes as being offline.
 func (c *Client) send(ctx context.Context, method, url, token string, body []byte) (int, []byte, error) {
 	if _, ok := ctx.Deadline(); !ok {
 		var cancel context.CancelFunc

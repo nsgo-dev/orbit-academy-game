@@ -34,3 +34,23 @@ build:
   open: false
   # Targets every host can build; game release builds all game.yaml presets (including macOS and iOS on a Mac).
   targets: [windows_x64, linux_x64, linux_arm64, android_arm64, web]
+# The WeChat mini game, built with nsgo build -target minigame_wechat: build.targets mirrors game.yaml's export presets, which have no mini game platform yet. Set appid.wechat to the game's own AppID from the MP console before uploading; without it the project keeps WeChat's touristappid, which runs only in DevTools.
+minigame:
+  orientation: landscape
+  # WeChat on iOS runs WebAssembly without a JIT outside its high-performance mode, which holds the game under 10 frames a second on an iPhone. The AppID must have the mode enabled on the MP platform for this to take effect.
+  ios_high_performance: true
+  # The game draws no shaders; pkg/sprite only mentions one, which would put the screen on WebGL 2 and upload it as a texture every frame (nsgo-dev/nsgo#3119).
+  webgl: false
+  # The main package holds the loader, the title art, the effects and the audio; the module goes in nsgo-app. The art every run draws from its first frame (internal/view/loading.go sharedSet) loads with the module, and so do the three chapter grounds (about 136 KiB together), which every chapter card draws when the chapter menu first opens; the rest loads the first time a run reads it. Every monster atlas and landmark is drawn in more than one chapter, so they share one subpackage, and each chapter's own decorations have their own.
+  subpackages:
+    - name: shared
+      resources: [sprites/chars, sprites/weapons, sprites/pickups, ground]
+      preload: true
+    - name: world
+      resources: [sprites/monsters, sprites/landmarks]
+    - name: courtyard
+      resources: ["sprites/decor/*_courtyard.png"]
+    - name: forest
+      resources: ["sprites/decor/*_forest.png"]
+    - name: ruins
+      resources: ["sprites/decor/*_ruins.png"]

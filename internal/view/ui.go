@@ -115,7 +115,12 @@ type screens struct {
 	// powerWidth is the width the HUD's screen file gives the phone's power line, guideWidth that of its objective and countdown lines, areaWidth that of its area label and boardOffset where it sets its leaderboard (fitHUD).
 	powerWidth, guideWidth, areaWidth float32
 	boardOffset                       gameui.ScreenOffsetDoc
+	// cornerOffsets are where the HUD's screen file sets the nodes at the top right corner, the pause and map buttons and the leaderboard of the phone and the tablet, which clearOfCapsule moves.
+	cornerOffsets map[string]gameui.ScreenOffsetDoc
 }
+
+// cornerIDs are the HUD's nodes at the top right corner on a phone and a tablet, which a mini game's capsule covers (clearOfCapsule).
+var cornerIDs = [...]string{"pause_phone", "map_phone", "board_phone", "pause_tablet", "map_tablet", "board_tablet"}
 
 // hudIDs are the node ids of one device class's HUD.
 type hudIDs struct {
@@ -175,7 +180,7 @@ func (s *screens) plural(key string, count int, args ...l10n.Arg) string {
 }
 
 // num writes a whole number as the screens' language groups its digits: 12,345 in English, 12.345 in German, 12 345 in French.
-func (s *screens) num(n int) string { return l10n.FormatNumber(s.locale, float64(n), 0) }
+func (s *screens) num(n int) string { return l10n.FormatNumber(s.locale, float64(n), l10n.Decimals(0)) }
 
 // decimal writes v rounded to two decimal places, with no trailing zeros, in the screens' language: 0.5 in English, 0,5 in German.
 func (s *screens) decimal(v float64) string {
@@ -184,7 +189,7 @@ func (s *screens) decimal(v float64) string {
 	for places < 2 && math.Abs(v*math.Pow10(places)-math.Round(v*math.Pow10(places))) > 1e-9 {
 		places++
 	}
-	return l10n.FormatNumber(s.locale, v, places)
+	return l10n.FormatNumber(s.locale, v, l10n.Decimals(places))
 }
 
 // weaponName, monsterName and chapterName name a weapon, a monster and a chapter in the screens' language.
@@ -232,6 +237,8 @@ func buildScreens(files fs.FS, class gameui.DeviceClass, locale string, onClick 
 			Locale:      locale,
 			Theme:       &th,
 			OnClick:     onClick,
+			// One click map serves every screen, so a key names a node in only some of them.
+			IgnoreUnknownCallbacks: true,
 		})
 		if err != nil {
 			return nil, fmt.Errorf("screen %s: %w", name, err)
@@ -286,6 +293,10 @@ func buildScreens(files fs.FS, class gameui.DeviceClass, locale string, onClick 
 	s.guideWidth = label(s.hud, "objective_phone").Width
 	s.areaWidth = label(s.hud, "area_phone").Width
 	s.boardOffset = s.hudItem("board_phone").Offset
+	s.cornerOffsets = make(map[string]gameui.ScreenOffsetDoc, len(cornerIDs))
+	for _, id := range cornerIDs {
+		s.cornerOffsets[id] = s.hudItem(id).Offset
+	}
 	return s, nil
 }
 
@@ -413,7 +424,7 @@ func (s *screens) shownMenu(name string) **gameui.BuiltScreen {
 	return &s.board
 }
 
-// tallMenuBelow is the widest view, in points inside the safe area, that shows the menus' stacked layouts on a phone held upright: the landscape layouts need up to 684 pt, the language menu's, and an upright phone gives far less, as for the offer.
+// tallMenuBelow is the widest view, in points inside the safe area, that shows the menus' stacked layouts on a phone held upright: the landscape layouts need up to 630 pt, the language menu's, and an upright phone gives far less, as for the offer.
 const tallMenuBelow = tallOfferBelow
 
 // pickMenus shows the stacked layouts of tallMenus on a phone held upright, too narrow for their landscape layouts, and the landscape layouts elsewhere, keeping the focus on the node it was on. Tablets and desktops keep the landscape layouts at any shape.
@@ -452,23 +463,26 @@ const powerInset = 8
 // tallGuideLine is the height of each of the phone HUD's guide lines, the objective, the countdown and the power, on a phone held upright: the height their 12 pt text and padding take elsewhere, fixed so the leaderboard can stand below the three wherever they show.
 const tallGuideLine = 19
 
-// fitHUD fits the phone HUD to a phone held upright, where the top rows on the left and the pause and map buttons on the right share a narrow width, and gives the nodes back the sizes and places their screen file gives them elsewhere. Upright, the area label, the objective line and the countdown end before the buttons' column, shrinking their text to fit as every HUD label does; the power line, below the map button, keeps the safe area's width less powerInset each side, which a small Android phone needs, as gameui's layout check measures its strings with their placeholders, "{recommended}" and the like, while the numbers it shows are far shorter (TestPowerLineFitsAnUprightPhone); and the leaderboard moves from beside the timer, where it has no room, to under the buttons' column below the three guide lines, so it grows down as it opens without meeting them, with the radar opening under it (minimapBounds); and the dash's touch button keeps above the weapon slots (fitDash).
-func (g *orbitGame) fitHUD(size core.Size, safe core.Edges) {
+// fitHUD fits the phone HUD to a phone held upright, where the top rows on the left and the pause and map buttons on the right share a narrow width, and gives the nodes back the sizes and places their screen file gives them elsewhere. Upright, the area label, the objective line and the countdown end before the buttons' column, shrinking their text to fit as every HUD label does; the power line, below the map button, keeps the safe area's width less powerInset each side, which a small Android phone needs, as gameui's layout check measures its strings with their placeholders, "{recommended}" and the like, while the numbers it shows are far shorter (TestPowerLineFitsAnUprightPhone); and the leaderboard moves from beside the timer, where it has no room, to under the buttons' column below the three guide lines, so it grows down as it opens without meeting them, with the radar opening under it (minimapBounds); and the dash's touch button keeps above the weapon slots (fitDash). On every phone and tablet the top right corner keeps clear of capsule, the menu and close buttons a mini game's host keeps there, where there is one (clearOfCapsule).
+func (g *orbitGame) fitHUD(size core.Size, safe core.Edges, capsule core.Bounds) {
 	s := g.ui
 	power, objective, final, area := label(s.hud, "power_phone"), label(s.hud, "objective_phone"), label(s.hud, "final_phone"), label(s.hud, "area_phone")
 	board, guide := s.hudItem("board_phone"), s.hudItem("guide_phone")
 	g.tallHUD = g.class == gameui.DevicePhone && size.Height > size.Width
 	g.fitDash(size, safe)
+	drop, reach := g.clearOfCapsule(size, safe, capsule)
 	if !g.tallHUD {
 		power.Width, objective.Width, final.Width, area.Width = s.powerWidth, s.guideWidth, s.guideWidth, s.areaWidth
 		power.Height, objective.Height, final.Height = 0, 0, 0
-		board.Offset = s.boardOffset
 		return
 	}
 	room := float32(size.Width - safe.Left - safe.Right)
-	// The buttons' column: the map button, as wide as the pause button over it, with its inset from the safe area's right edge and as much room again before it.
+	// The buttons' column: the map button, as wide as the pause button over it, with its inset from the safe area's right edge and as much room again before it, or a capsule's width and that inset where a mini game's host keeps one there, as the top rows run beside it.
 	buttons := s.hudItem("map_phone")
 	column := buttons.FixedWidth + 2*buttons.Offset.X
+	if reach > 0 {
+		column = max(column, reach+buttons.Offset.X)
+	}
 	power.Width = min(s.powerWidth, room-2*powerInset)
 	objective.Width = min(s.guideWidth, room-guide.Offset.X-column)
 	final.Width = objective.Width
@@ -479,6 +493,33 @@ func (g *orbitGame) fitHUD(size core.Size, safe core.Edges) {
 	power.Height, objective.Height, final.Height = tallGuideLine, tallGuideLine, tallGuideLine
 	lines := guide.Widget.(*gameui.VBox)
 	board.Offset = gameui.ScreenOffsetDoc{X: buttons.Offset.X, Y: guide.Offset.Y + 3*tallGuideLine + 2*lines.Spacing + buttons.Offset.X}
+	if drop > 0 {
+		// Below the capsule the column reaches further down, and the leaderboard stays under it.
+		board.Offset.Y = max(board.Offset.Y, buttons.Offset.Y+buttons.FixedHeight+buttons.Offset.X)
+	}
+}
+
+// clearOfCapsule moves the HUD's top right corner clear of the capsule a mini game's host keeps there (core.Env.MenuButton, which miniprogram.MenuButton reads), whose touches never reach the game: the pause and map buttons go below it and the leaderboard beside them to its left. It returns how far the capsule reaches below the safe area's top (drop) and in from its right edge (reach), both 0 where there is none, as on every other target, where the corner stays where the screen file puts it.
+func (g *orbitGame) clearOfCapsule(size core.Size, safe core.Edges, m core.Bounds) (drop, reach float32) {
+	s := g.ui
+	if m.Size.Width > 0 && m.Size.Height > 0 {
+		drop = max(0, float32(m.Origin.Y+m.Size.Height-safe.Top))
+		reach = max(0, float32(size.Width-safe.Right-m.Origin.X))
+	}
+	for _, id := range cornerIDs {
+		it, base := s.hudItem(id), s.cornerOffsets[id]
+		it.Offset = base
+		if drop == 0 {
+			continue
+		}
+		if strings.HasPrefix(id, "board_") {
+			// The leaderboard keeps its top, beside the timer, and moves left of the capsule with the pause button's inset between them.
+			it.Offset.X = max(base.X, reach+s.cornerOffsets["pause"+id[len("board"):]].X)
+			continue
+		}
+		it.Offset.Y = base.Y + drop
+	}
+	return drop, reach
 }
 
 // hudItem returns the HUD's top-level node with id as its screen file anchors it, or nil.

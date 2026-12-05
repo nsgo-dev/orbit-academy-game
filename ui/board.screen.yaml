@@ -3,14 +3,15 @@ version: 1
 name: Leaderboard
 designWidth: 640
 designHeight: 360
+orientation: landscape
 nodes:
   - id: board_panel
     type: vbox
     anchor: center
     padding:
-      top: 14
+      top: 11
       right: 22
-      bottom: 14
+      bottom: 11
       left: 22
     spacing: 8
     background: '#101a33f2'

@@ -3,6 +3,7 @@ version: 1
 name: ResultTall
 designWidth: 360
 designHeight: 640
+orientation: portrait
 nodes:
   - id: result_panel
     type: vbox

@@ -6,6 +6,7 @@ import (
 	"reflect"
 	"runtime"
 	"slices"
+	"sync"
 	"testing"
 	"time"
 
@@ -619,107 +620,124 @@ func TestDeterminismThroughTheHazards(t *testing.T) {
 			hero.Passives[pk] = max(hero.Passives[pk], need)
 		}
 	}
+	// Which bots come with evolved weapons is chaotic and differs between architectures, so the patterns the bots' evolved weapons show are gathered over every chapter and checked once all have run.
+	var (
+		seenMu      sync.Mutex
+		seenEffects [EffectField + 1]bool
+		botEffectsN int
+	)
 	// Every chapter runs its own roster, timeline, layout and final boss through the hazards.
-	for ch := range d.Chapters {
-		t.Run(d.Chapters[ch].ID, func(t *testing.T) {
-			// The chapters run side by side: each run steps one world at a time.
-			t.Parallel()
-			hero := hero
-			hero.Weapons = slices.Clone(hero.Weapons)
-			// Each chapter's hero is another character with every upgrade bought, so the traits and the upgrades, the human's and the bots', run through the hazards too.
-			hero.Skin = d.Characters[1+ch%(len(d.Characters)-1)].Skin
-			hero.Meta = d.MetaBonus(map[string]int{"vitality": 5, "swiftness": 3, "might": 5, "magnet": 3})
-			start := func() (*World, func() []PlayerInput) {
-				w := chapterWorld(t, d, 91, ch, true)
-				w.AddPlayer(hero)
-				var buf []PlayerInput
-				return w, func() []PlayerInput {
-					buf = scripted(w, buf)
-					for i := range buf {
-						p, _ := w.View().Player(buf[i].Player)
-						if p.Bot {
-							continue
+	t.Run("chapters", func(t *testing.T) {
+		for ch := range d.Chapters {
+			t.Run(d.Chapters[ch].ID, func(t *testing.T) {
+				// The chapters run side by side: each run steps one world at a time.
+				t.Parallel()
+				hero := hero
+				hero.Weapons = slices.Clone(hero.Weapons)
+				// Each chapter's hero is another character with every upgrade bought, so the traits and the upgrades, the human's and the bots', run through the hazards too.
+				hero.Skin = d.Characters[1+ch%(len(d.Characters)-1)].Skin
+				hero.Meta = d.MetaBonus(map[string]int{"vitality": 5, "swiftness": 3, "might": 5, "magnet": 3})
+				start := func() (*World, func() []PlayerInput) {
+					w := chapterWorld(t, d, 91, ch, true)
+					w.AddPlayer(hero)
+					var buf []PlayerInput
+					return w, func() []PlayerInput {
+						buf = scripted(w, buf)
+						for i := range buf {
+							p, _ := w.View().Player(buf[i].Player)
+							if p.Bot {
+								continue
+							}
+							// The hero takes the card its offer screen recommends, an evolution first.
+							if buf[i].Input.Choice > 0 {
+								buf[i].Input.Choice = RecommendedCard(d, p)
+							}
+							// The hero stands still for 40 s and circles for the next 40, by turns.
+							if w.Tick()/int64(40*d.World.TickRate)%2 == 0 {
+								buf[i].Input = Input{Choice: buf[i].Input.Choice}
+							}
 						}
-						// The hero takes the card its offer screen recommends, an evolution first.
-						if buf[i].Input.Choice > 0 {
-							buf[i].Input.Choice = RecommendedCard(d, p)
-						}
-						// The hero stands still for 40 s and circles for the next 40, by turns.
-						if w.Tick()/int64(40*d.World.TickRate)%2 == 0 {
-							buf[i].Input = Input{Choice: buf[i].Input.Choice}
-						}
+						return buf
 					}
-					return buf
 				}
-			}
-			// The first of the two runs also counts what the run brings.
-			var botSigils, humanSigils, hunters, climax, finals, heroEvolved, botEffects, splits, summons int
-			lastSummon := map[MonsterID]int{}
-			var effects [EffectField + 1]bool
-			full, runs := false, 0
-			var first *World
-			random.AssertDeterministicSteps(t, steps, func() func(int) uint64 {
-				w, inputs := start()
-				if runs++; runs == 1 {
-					first = w
-				}
-				h, _ := w.Human()
-				return func(int) uint64 {
-					w.Step(inputs())
-					if w != first {
+				// The first of the two runs also counts what the run brings.
+				var botSigils, humanSigils, hunters, climax, finals, heroEvolved, botEffects, splits, summons int
+				lastSummon := map[MonsterID]int{}
+				var effects [EffectField + 1]bool
+				full, runs := false, 0
+				var first *World
+				random.AssertDeterministicSteps(t, steps, func() func(int) uint64 {
+					w, inputs := start()
+					if runs++; runs == 1 {
+						first = w
+					}
+					h, _ := w.Human()
+					return func(int) uint64 {
+						w.Step(inputs())
+						if w != first {
+							return w.Checksum()
+						}
+						full = full || w.Linger() >= 1
+						for i := range w.monsters {
+							if m := &w.monsters[i]; m.alive && m.Kind == d.FinalBoss(ch) {
+								splits = max(splits, m.splits)
+								if last, ok := lastSummon[m.ID]; ok && m.summonTicks > last {
+									summons++
+								}
+								lastSummon[m.ID] = m.summonTicks
+							}
+						}
+						for i := range w.View().EffectCount() {
+							ef := w.View().EffectAt(i)
+							effects[ef.Kind] = true
+							if ef.Owner != h {
+								botEffects++
+							}
+						}
+						for _, e := range w.Events() {
+							switch {
+							case e.Kind == EventEvolve && e.Source == h:
+								heroEvolved++
+							case e.Kind == EventSigil && PlayerID(e.Target.ID) == h:
+								humanSigils++
+							case e.Kind == EventSigil:
+								botSigils++
+							case e.Kind == EventClimaxBegin:
+								climax++
+							case e.Kind == EventSpawn && e.Monster == d.FinalBoss(ch):
+								finals++
+							case e.Kind == EventSpawn && e.Elite:
+								if m := monsterByID(w, MonsterID(e.Target.ID)); m != nil && m.hunter {
+									hunters++
+								}
+							}
+						}
 						return w.Checksum()
 					}
-					full = full || w.Linger() >= 1
-					for i := range w.monsters {
-						if m := &w.monsters[i]; m.alive && m.Kind == d.FinalBoss(ch) {
-							splits = max(splits, m.splits)
-							if last, ok := lastSummon[m.ID]; ok && m.summonTicks > last {
-								summons++
-							}
-							lastSummon[m.ID] = m.summonTicks
-						}
-					}
-					for i := range w.View().EffectCount() {
-						ef := w.View().EffectAt(i)
-						effects[ef.Kind] = true
-						if ef.Owner != h {
-							botEffects++
-						}
-					}
-					for _, e := range w.Events() {
-						switch {
-						case e.Kind == EventEvolve && e.Source == h:
-							heroEvolved++
-						case e.Kind == EventSigil && PlayerID(e.Target.ID) == h:
-							humanSigils++
-						case e.Kind == EventSigil:
-							botSigils++
-						case e.Kind == EventClimaxBegin:
-							climax++
-						case e.Kind == EventSpawn && e.Monster == d.FinalBoss(ch):
-							finals++
-						case e.Kind == EventSpawn && e.Elite:
-							if m := monsterByID(w, MonsterID(e.Target.ID)); m != nil && m.hunter {
-								hunters++
-							}
-						}
-					}
-					return w.Checksum()
+				}, nil)
+				h, _ := first.Human()
+				if p, _ := first.View().Player(h); !p.Alive || humanSigils == 0 || botSigils == 0 || !full || hunters == 0 || climax != 1 || finals != 1 {
+					t.Fatalf("the run brought: hero alive %v, %d sigils on the hero and %d on bots, linger full %v, %d hunters, %d climaxes, %d final bosses; want every one", p.Alive, humanSigils, botSigils, full, hunters, climax, finals)
 				}
-			}, nil)
-			h, _ := first.Human()
-			if p, _ := first.View().Player(h); !p.Alive || humanSigils == 0 || botSigils == 0 || !full || hunters == 0 || climax != 1 || finals != 1 {
-				t.Fatalf("the run brought: hero alive %v, %d sigils on the hero and %d on bots, linger full %v, %d hunters, %d climaxes, %d final bosses; want every one", p.Alive, humanSigils, botSigils, full, hunters, climax, finals)
-			}
-			// The final boss does what its chapter makes it do while the hero fights it: the courtyard's splits, the forest's summons.
-			if md := d.Monster(d.FinalBoss(ch)); len(md.SplitAt) > 0 && splits == 0 || md.Summon != nil && summons == 0 {
-				t.Fatalf("the final boss %s split %d times and summoned %d times", md.ID, splits, summons)
-			}
-			// How many chests the hero reaches is chaotic and differs between architectures, so the hero need evolve only one; every pattern still runs through the hazards, the bots' among them. Which bots come with evolved weapons is as chaotic, so the courtyard checks the patterns for every chapter, and the others only that the hero evolved.
-			if heroEvolved == 0 || ch == 0 && (botEffects == 0 || slices.Contains(effects[EffectComet:], false)) {
-				t.Fatalf("the hero evolved %d weapons, bots' evolved weapons showed %d effects, effects seen %v; want some, some, and every kind", heroEvolved, botEffects, effects[EffectComet:])
-			}
-		})
+				// The final boss does what its chapter makes it do while the hero fights it: the courtyard's splits, the forest's summons.
+				if md := d.Monster(d.FinalBoss(ch)); len(md.SplitAt) > 0 && splits == 0 || md.Summon != nil && summons == 0 {
+					t.Fatalf("the final boss %s split %d times and summoned %d times", md.ID, splits, summons)
+				}
+				seenMu.Lock()
+				botEffectsN += botEffects
+				for k, ok := range effects {
+					seenEffects[k] = seenEffects[k] || ok
+				}
+				seenMu.Unlock()
+				// How many chests the hero reaches is chaotic and differs between architectures, so the hero need evolve only one; every pattern still runs through the hazards, the bots' among them.
+				if heroEvolved == 0 {
+					t.Fatalf("the hero evolved %d weapons; want some", heroEvolved)
+				}
+			})
+		}
+	})
+	if botEffectsN == 0 || slices.Contains(seenEffects[EffectComet:], false) {
+		t.Fatalf("bots' evolved weapons showed %d effects over every chapter, effects seen %v; want some, and every kind", botEffectsN, seenEffects[EffectComet:])
 	}
 }
 

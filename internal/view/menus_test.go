@@ -152,7 +152,7 @@ func TestPowerLineFitsAnUprightPhone(t *testing.T) {
 		{core.Size{Width: 390, Height: 844}, core.Edges{Top: 47, Bottom: 34}, s.powerWidth},
 		{core.Size{Width: 360, Height: 640}, core.Edges{Top: 24}, 360 - 2*powerInset},
 	} {
-		g.fitHUD(v.size, v.safe)
+		g.fitHUD(v.size, v.safe, core.Bounds{})
 		if l.Width != v.width {
 			t.Errorf("on a %vx%v phone the power line is %v pt wide, want %v", v.size.Width, v.size.Height, l.Width, v.width)
 		}
@@ -182,7 +182,7 @@ func TestBoardStatusFitsTheStackedBoard(t *testing.T) {
 	}
 	measure := func(text string) float32 { tw, _ := gameui.MeasureScreenText(text, size); return tw }
 	for _, lang := range languages {
-		big := func(n int) string { return l10n.FormatNumber(lang.tag, float64(n), 0) }
+		big := func(n int) string { return l10n.FormatNumber(lang.tag, float64(n), l10n.Decimals(0)) }
 		for _, s := range []struct {
 			key  string
 			args []l10n.Arg
@@ -230,5 +230,42 @@ func TestSplitLineBreaksWithinALongWord(t *testing.T) {
 				t.Errorf("splitLine(%q) starts a line with the combining mark in %q", c.text, line)
 			}
 		}
+	}
+}
+
+// TestHUDKeepsClearOfAMiniGameCapsule plays on a phone held either way and on a tablet whose host keeps a mini game's capsule over the top right corner, as WeChat does, where its touches never reach the game: the pause and map buttons and the leaderboard keep out of it, the HUD's parts still clear each other, and a tap on the pause button pauses.
+func TestHUDKeepsClearOfAMiniGameCapsule(t *testing.T) {
+	upright := device{"phone-upright", 390, 844, core.IdiomPhone, core.Edges{Top: 47, Bottom: 34}}
+	for _, v := range []struct {
+		dev     device
+		capsule core.Bounds
+	}{
+		// WeChat's capsule: 87 × 32, 7 pt in from the screen's right edge, below the status bar upright and near the top on its side.
+		{phone, core.Bounds{Origin: core.Point{X: 844 - 7 - 87, Y: 8}, Size: core.Size{Width: 87, Height: 32}}},
+		{upright, core.Bounds{Origin: core.Point{X: 390 - 7 - 87, Y: 51}, Size: core.Size{Width: 87, Height: 32}}},
+		{tablet, core.Bounds{Origin: core.Point{X: 1180 - 10 - 87, Y: 28}, Size: core.Size{Width: 87, Height: 32}}},
+	} {
+		t.Run(v.dev.name, func(t *testing.T) {
+			app, g := startGame(t, v.dev, nsgotest.Environment(core.Environment{SafeArea: v.dev.safe, Locale: testLocale, MenuButton: v.capsule}))
+			tapStart(t, app, g)
+			app.Advance(stepTime)
+			checkHUD(t, g)
+			for _, base := range []string{"pause", "map", "board"} {
+				id := g.ui.hudID(base)
+				w := g.ui.hud.Widget(id)
+				if w == nil {
+					t.Fatalf("no node %s", id)
+				}
+				b := onScreen(g.ui.hud, w.Bounds())
+				if b.Origin.X < v.capsule.Origin.X+v.capsule.Size.Width && v.capsule.Origin.X < b.Origin.X+b.Size.Width &&
+					b.Origin.Y < v.capsule.Origin.Y+v.capsule.Size.Height && v.capsule.Origin.Y < b.Origin.Y+b.Size.Height {
+					t.Errorf("%s at %+v meets the capsule at %+v", id, b, v.capsule)
+				}
+			}
+			tap(t, app, g.ui.hud, g.ui.hudID("pause"))
+			if !g.paused {
+				t.Fatal("a tap on the pause button beside the capsule did not pause")
+			}
+		})
 	}
 }

@@ -300,9 +300,18 @@ func (m *Memory) decide(v sim.View, d *sim.Data, me *sim.PlayerState, tick int64
 		theirs := Strength(d, o)
 		theirReach := Reach(d, o)
 		theirTop := TopLevel(o)
+		// sep keeps both orbits off the other body: the bot's own orbit can reach further than theirs.
+		sep := max(theirReach, myReach) + o.Radius + 30
+		if theirTop > myTop {
+			sep += outrankMargin
+		}
 		switch {
 		case theirs > float64(myPow*b.FleeRatio) || (low && float64(theirs*b.HuntRatio) >= myPow):
 			safe := theirReach + me.Radius + 40 + float64(coward*160)
+			if o.Vel.Dot(off) <= 0 {
+				// A stronger player who is not closing in is left alone: the bot keeps its own orbit, which can reach further than theirs, off them. One who chases it gets only the running distance, so a dash can still catch the bot.
+				safe = max(safe, sep)
+			}
 			w := 0.6 + float64(2*coward)
 			if low {
 				safe += 160
@@ -318,10 +327,6 @@ func (m *Memory) decide(v sim.View, d *sim.Data, me *sim.PlayerState, tick int64
 			}
 			consider(candidate{key: targetKey{targetPlayer, uint64(o.ID)}, score: score, pos: o.Pos, vel: o.Vel, radius: o.Radius})
 		default:
-			sep := max(theirReach, myReach) + o.Radius + 30
-			if theirTop > myTop {
-				sep += outrankMargin
-			}
 			m.threats = append(m.threats, threat{pos: o.Pos, safe: sep, player: true})
 			push = push.AddScaled(away, float64(3*math.Sqrt(falloff(dist, sep))))
 		}

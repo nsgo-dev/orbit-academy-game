@@ -3,14 +3,15 @@ version: 1
 name: Result
 designWidth: 640
 designHeight: 360
+orientation: landscape
 nodes:
   - id: result_panel
     type: vbox
     anchor: center
     padding:
-      top: 12
+      top: 9
       right: 20
-      bottom: 12
+      bottom: 9
       left: 20
     spacing: 6
     background: '#101a33f2'

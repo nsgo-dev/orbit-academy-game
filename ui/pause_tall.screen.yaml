@@ -3,6 +3,7 @@ version: 1
 name: PauseTall
 designWidth: 360
 designHeight: 640
+orientation: portrait
 nodes:
   - id: pause_panel
     type: vbox

@@ -161,7 +161,7 @@ func TestScreensFitTheSafeArea(t *testing.T) {
 			g.pickResult(v.size, v.safe)
 			g.pickOffer(v.size, v.safe)
 			g.pickMenus(v.size, v.safe)
-			g.fitHUD(v.size, v.safe)
+			g.fitHUD(v.size, v.safe, core.Bounds{})
 			safe := core.Bounds{Origin: core.Point{X: v.safe.Left, Y: v.safe.Top}, Size: core.Size{Width: v.size.Width - v.safe.Left - v.safe.Right, Height: v.size.Height - v.safe.Top - v.safe.Bottom}}
 			for _, m := range []struct {
 				name   string

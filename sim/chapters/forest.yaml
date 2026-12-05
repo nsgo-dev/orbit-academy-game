@@ -47,8 +47,7 @@ tiers:
       version: 1
       maxLive: 180
       waves:
-        - at: 0
-          groups:
+        - groups:
             - enemy: puff
               count: 1000000
               interval: 1.62
@@ -223,8 +222,7 @@ tiers:
       version: 1
       maxLive: 180
       waves:
-        - at: 0
-          groups:
+        - groups:
             - enemy: puff
               count: 1000000
               interval: 1.05
@@ -387,8 +385,7 @@ tiers:
       version: 1
       maxLive: 180
       waves:
-        - at: 0
-          groups:
+        - groups:
             - enemy: jelly
               count: 1000000
               interval: 0.84

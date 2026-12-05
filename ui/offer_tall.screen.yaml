@@ -3,6 +3,7 @@ version: 1
 name: OfferTall
 designWidth: 360
 designHeight: 640
+orientation: portrait
 nodes:
   - id: offer_phone
     type: vbox

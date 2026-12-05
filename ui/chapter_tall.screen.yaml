@@ -3,6 +3,7 @@ version: 1
 name: ChaptersTall
 designWidth: 360
 designHeight: 640
+orientation: portrait
 nodes:
   - id: chapter_panel
     type: vbox

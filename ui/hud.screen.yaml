@@ -610,7 +610,7 @@ nodes:
         cornerRadius: 10
       - id: power_phone
         type: label
-        width: 360
+        width: 344
         padding:
           top: 2
           right: 8

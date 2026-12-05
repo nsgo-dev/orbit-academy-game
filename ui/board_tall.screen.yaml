@@ -3,6 +3,7 @@ version: 1
 name: LeaderboardTall
 designWidth: 360
 designHeight: 640
+orientation: portrait
 nodes:
   - id: board_panel
     type: vbox

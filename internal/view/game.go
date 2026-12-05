@@ -333,7 +333,7 @@ func newOrbitGame(cx *core.Scope, opts gameOptions) (*orbitGame, error) {
 	}
 	g.touch.BindActions(g.actions)
 	g.nameTouchControls()
-	g.fitHUD(g.size, cx.Env().SafeArea())
+	g.fitHUD(g.size, cx.Env().SafeArea(), cx.Env().MenuButton())
 	g.actions.WatchKeys(cx)
 	g.actions.WatchGamepads(cx)
 	g.actions.WatchLifecycle(cx)
@@ -506,7 +506,7 @@ func (g *orbitGame) setSize(size core.Size) {
 	g.pickResult(size, g.cx.Env().SafeArea())
 	g.pickOffer(size, g.cx.Env().SafeArea())
 	g.pickMenus(size, g.cx.Env().SafeArea())
-	g.fitHUD(size, g.cx.Env().SafeArea())
+	g.fitHUD(size, g.cx.Env().SafeArea(), g.cx.Env().MenuButton())
 }
 
 // reduceMotion reports whether hit-stop, screen shake and camera look-ahead are off: the player's choice, or the system's until they make one.

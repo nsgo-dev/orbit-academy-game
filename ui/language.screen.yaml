@@ -3,6 +3,7 @@ version: 1
 name: Language
 designWidth: 640
 designHeight: 360
+orientation: landscape
 nodes:
   - id: language_panel
     type: vbox
@@ -18,7 +19,7 @@ nodes:
     children:
       - id: language_title
         type: label
-        width: 658
+        width: 610
         textKey: language.title
         fontSize: 20
         textColor: '#ffd76a'
@@ -28,7 +29,7 @@ nodes:
         children:
           - id: lang_en
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 1
             touchHitSize: 44
@@ -38,7 +39,7 @@ nodes:
             cornerRadius: 12
           - id: lang_zh_Hans
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 2
             touchHitSize: 44
@@ -48,7 +49,7 @@ nodes:
             cornerRadius: 12
           - id: lang_zh_Hant
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 3
             touchHitSize: 44
@@ -58,7 +59,7 @@ nodes:
             cornerRadius: 12
           - id: lang_ja
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 4
             touchHitSize: 44
@@ -72,7 +73,7 @@ nodes:
         children:
           - id: lang_ko
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 5
             touchHitSize: 44
@@ -82,7 +83,7 @@ nodes:
             cornerRadius: 12
           - id: lang_es
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 6
             touchHitSize: 44
@@ -92,7 +93,7 @@ nodes:
             cornerRadius: 12
           - id: lang_pt_BR
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 7
             touchHitSize: 44
@@ -102,7 +103,7 @@ nodes:
             cornerRadius: 12
           - id: lang_fr
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 8
             touchHitSize: 44
@@ -116,7 +117,7 @@ nodes:
         children:
           - id: lang_de
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 9
             touchHitSize: 44
@@ -126,7 +127,7 @@ nodes:
             cornerRadius: 12
           - id: lang_ru
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 10
             touchHitSize: 44
@@ -136,7 +137,7 @@ nodes:
             cornerRadius: 12
           - id: lang_it
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 11
             touchHitSize: 44
@@ -146,7 +147,7 @@ nodes:
             cornerRadius: 12
           - id: lang_tr
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 12
             touchHitSize: 44
@@ -160,7 +161,7 @@ nodes:
         children:
           - id: lang_id
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 13
             touchHitSize: 44
@@ -170,7 +171,7 @@ nodes:
             cornerRadius: 12
           - id: lang_vi
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 14
             touchHitSize: 44
@@ -180,7 +181,7 @@ nodes:
             cornerRadius: 12
           - id: lang_th
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 15
             touchHitSize: 44
@@ -190,7 +191,7 @@ nodes:
             cornerRadius: 12
           - id: lang_pl
             type: button
-            width: 160
+            width: 148
             height: 44
             focusOrder: 16
             touchHitSize: 44
@@ -204,7 +205,7 @@ nodes:
         children:
           - id: lang_system
             type: button
-            width: 329
+            width: 302
             height: 44
             textKey: language.system
             focusOrder: 17
@@ -215,7 +216,7 @@ nodes:
             cornerRadius: 12
           - id: language_back
             type: button
-            width: 329
+            width: 302
             height: 44
             textKey: settings.back
             focusOrder: 18

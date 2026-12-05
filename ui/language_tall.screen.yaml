@@ -3,6 +3,7 @@ version: 1
 name: LanguageTall
 designWidth: 360
 designHeight: 640
+orientation: portrait
 nodes:
   - id: language_panel
     type: vbox

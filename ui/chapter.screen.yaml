@@ -3,14 +3,15 @@ version: 1
 name: Chapters
 designWidth: 640
 designHeight: 360
+orientation: landscape
 nodes:
   - id: chapter_panel
     type: vbox
     anchor: center
     padding:
-      top: 12
+      top: 9
       right: 18
-      bottom: 14
+      bottom: 11
       left: 18
     spacing: 8
     background: '#101a33f2'

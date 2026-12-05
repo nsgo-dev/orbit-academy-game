@@ -3,6 +3,7 @@ version: 1
 name: ShopTall
 designWidth: 360
 designHeight: 640
+orientation: portrait
 nodes:
   - id: shop_panel
     type: vbox

@@ -3,6 +3,7 @@ version: 1
 name: Settings
 designWidth: 640
 designHeight: 360
+orientation: landscape
 nodes:
   - id: settings_panel
     type: vbox
