@@ -784,7 +784,7 @@ func TestBalanceRunGoal(t *testing.T) {
 	if mean[2] < mean[1]+2 {
 		t.Errorf("power stops growing after minute 6: mean %.1f at minute 6, %.1f at minute 8; want at least 2 more", mean[1], mean[2])
 	}
-	// arm64: 1.48 evolved at minute 8, students 0.067 of the damage; amd64: 1.48 and 0.066, since the weapons were retuned for the characters (issue #59; with bots playing their skin's trait and signature weapon on the old weapons, arm64: 1.49 and 0.066; amd64: 1.53 and 0.068; before that, arm64: 1.44 and 0.054; amd64: 1.62 and 0.063; on the single map, arm64: 1.50 and 0.098; amd64: 1.61 and 0.072).
+	// arm64: 1.66 evolved at minute 8, students 0.066 of the damage; amd64: 1.64 and 0.066, since the weapons' early levels were retuned for the characters (issue #59; with bots playing their skin's trait and signature weapon on the old weapons, arm64: 1.49 and 0.066; amd64: 1.53 and 0.068; before that, arm64: 1.44 and 0.054; amd64: 1.62 and 0.063; on the single map, arm64: 1.50 and 0.098; amd64: 1.61 and 0.072).
 	// The evolutions carry the build on past minute 6 (the base power above counts an evolved weapon as MaxLevel): by minute 8 the runs alive hold one to three evolved weapons on average, not none and not every weapon.
 	if evolvedMean[2] < 1 || evolvedMean[2] > 3 {
 		t.Errorf("%.2f weapons evolved on average at minute 8, want 1 to 3", evolvedMean[2])
@@ -829,7 +829,7 @@ func TestBalanceEndgameWithoutEvolutions(t *testing.T) {
 		}
 	}
 	t.Logf("without evolutions, %d of %d runs meet the final boss, %d fall in the climax; damage a minute %.1f in minutes 5 to 7, %.1f in the climax", met, seeds, fell, hurtRate(runs, 5, 7), hurtRate(runs, 8, 10))
-	// In the courtyard, arm64: 41 meet it and 5 fall in the climax; amd64: 34 and 11, since the weapons were retuned for the characters (issue #59; with bots playing their skin's trait and signature weapon on the old weapons, arm64: 38 and 3; amd64: 38 and 7; before that, arm64: 35 and 6; amd64: 38 and 3; on the single map, arm64: 31 and 10; amd64: 30 and 12; before the evolutions, arm64: 33 and 8).
+	// In the courtyard, arm64: 40 meet it and 4 fall in the climax; amd64: 39 and 6, since the weapons' early levels were retuned for the characters (issue #59; with bots playing their skin's trait and signature weapon on the old weapons, arm64: 38 and 3; amd64: 38 and 7; before that, arm64: 35 and 6; amd64: 38 and 3; on the single map, arm64: 31 and 10; amd64: 30 and 12; before the evolutions, arm64: 33 and 8).
 	if met < seeds/2 {
 		t.Errorf("without evolutions only %d of %d runs meet the final boss, want at least %d", met, seeds, seeds/2)
 	}
@@ -884,7 +884,7 @@ func TestBalanceEvolutionsArrive(t *testing.T) {
 		alive[0], alive[1] = alive[0]+live[0], alive[1]+live[1]
 	}
 	t.Logf("in every chapter, %d of the %d runs that live to 6:30 evolve by then (%d wanted) and %d of the %d that live to 8:30 twice by then (%d wanted)", first, alive[0], alive[0]*16/24, second, alive[1], alive[1]*12/24)
-	// Courtyard, forest and ruins by 6:30 and twice by 8:30, arm64: 31 of 46 and 24 of 46, 37 of 44 and 41 of 43, 31 of 39 and 31 of 38, together 99 of 129 (86 wanted) and 96 of 127 (63); amd64: 30 of 45 and 25 of 44, 35 of 45 and 34 of 44, 36 of 44 and 39 of 43, together 101 of 134 (89) and 98 of 131 (65). Before the weapons were retuned for the characters (issue #59), arm64: together 98 of 124 and 91 of 122; amd64: 108 of 133 and 97 of 131. Before bots played their skin's trait and signature weapon (issue #59), arm64: together 101 of 127 and 93 of 125; amd64: 109 of 129 and 101 of 126.
+	// Courtyard, forest and ruins by 6:30 and twice by 8:30, arm64: 34 of 44 and 27 of 44, 39 of 47 and 39 of 47, 38 of 43 and 35 of 43, together 111 of 134 (89 wanted) and 101 of 134 (67); amd64: 39 of 45 and 30 of 44, 37 of 45 and 38 of 44, 40 of 44 and 38 of 43, together 116 of 134 (89) and 106 of 131 (65). Before the weapons' early levels were retuned for the characters (issue #59), arm64: together 98 of 124 and 91 of 122; amd64: 108 of 133 and 97 of 131. Before bots played their skin's trait and signature weapon (issue #59), arm64: together 101 of 127 and 93 of 125; amd64: 109 of 129 and 101 of 126.
 	if first < alive[0]*16/24 {
 		t.Errorf("only %d of the %d runs that live to 6:30 evolve by then, want at least %d", first, alive[0], alive[0]*16/24)
 	}
@@ -927,7 +927,7 @@ func TestBalanceChapters(t *testing.T) {
 			}
 			followScore[ch] += score(ch, st) / chapterSeeds
 		}
-		// Courtyard, forest and ruins, met and beat: arm64 22 and 15, 21 and 12, 22 and 9; amd64 20 and 13, 19 and 11, 16 and 12. amd64's ruins (12) sit at the band's upper edge, under the 2 every band keeps: see the PR for issue #59. Before the weapons were retuned for the characters, arm64 24 and 12, 21 and 8, 17 and 5; amd64 22 and 11, 21 and 10, 18 and 6. Before bots played their skin's trait and signature weapon (issue #59), arm64 22 and 12, 19 and 9, 18 and 6; amd64 21 and 13, 19 and 7, 15 and 7.
+		// Courtyard, forest and ruins, met and beat: arm64 22 and 16, 22 and 6, 21 and 9; amd64 24 and 15, 23 and 12, 19 and 5. arm64's forest (6) sits 1 run from the band's lower edge, under the 2 every band keeps: see the PR for issue #59. Before the weapons' early levels were retuned for the characters, arm64 24 and 12, 21 and 8, 17 and 5; amd64 22 and 11, 21 and 10, 18 and 6. Before bots played their skin's trait and signature weapon (issue #59), arm64 22 and 12, 19 and 9, 18 and 6; amd64 21 and 13, 19 and 7, 15 and 7.
 		b := chapterBands[ch]
 		t.Logf("%s: %d of %d runs following the objectives meet the final boss (want %d or more), %d beat it (want %d to %d), mean score %.0f", id, met, chapterSeeds, b.met, won[ch], b.minWon, b.maxWon, followScore[ch])
 		if met < b.met {
@@ -954,7 +954,7 @@ func TestBalanceChapters(t *testing.T) {
 			homeScore += score(ch, st) / chapterSeeds
 		}
 		t.Logf("%s: staying home meets the final boss in %d of %d runs and beats it in %d, following the objectives in %d; mean score %.0f staying home, %.0f following (%.2f)", id, met, chapterSeeds, homeWon, won[ch], homeScore, followScore[ch], homeScore/followScore[ch])
-		// Courtyard, forest and ruins, staying home beats it and scores against following the objectives: arm64 7 and 0.61, 4 and 0.56, 0 and 0.46; amd64 1 and 0.63, 2 and 0.57, 3 and 0.53. Before the weapons were retuned for the characters (issue #59), arm64 6 and 0.58, 3 and 0.58, 3 and 0.55; amd64 6 and 0.59, 3 and 0.59, 0 and 0.46. Before bots played their skin's trait and signature weapon, arm64 7 and 0.60, 1 and 0.63, 2 and 0.50; amd64 5 and 0.63, 1 and 0.64, 0 and 0.53.
+		// Courtyard, forest and ruins, staying home beats it and scores against following the objectives: arm64 4 and 0.58, 2 and 0.55, 3 and 0.49; amd64 8 and 0.58, 3 and 0.57, 2 and 0.55. Before the weapons' early levels were retuned for the characters (issue #59), arm64 6 and 0.58, 3 and 0.58, 3 and 0.55; amd64 6 and 0.59, 3 and 0.59, 0 and 0.46. Before bots played their skin's trait and signature weapon, arm64 7 and 0.60, 1 and 0.63, 2 and 0.50; amd64 5 and 0.63, 1 and 0.64, 0 and 0.53.
 		if homeWon >= won[ch] || homeWon*2 >= chapterSeeds {
 			t.Errorf("%s: staying home beats the final boss in %d runs, following the objectives in %d; want fewer, and fewer than half", id, homeWon, won[ch])
 		}
@@ -1009,7 +1009,7 @@ func testStandingStillLoses(t *testing.T, ch int) {
 	if m := median(deaths); m > 7.5*60 {
 		t.Errorf("runs standing still from minute 5 fall at %.0f s at the median, want by 7:30", m)
 	}
-	// The moving fighter lives to minute 9 in the courtyard, the forest and the ruins, arm64: 46, 41 and 36 of 48; amd64: 44, 42 and 39 (before the weapons were retuned for the characters, issue #59, arm64: 39, 40 and 38; amd64: 43, 42 and 42; before bots played their skin's trait and signature weapon, issue #59, arm64: 40, 37 and 39; amd64: 39, 40 and 38).
+	// The moving fighter lives to minute 9 in the courtyard, the forest and the ruins, arm64: 43, 43 and 41 of 48; amd64: 40, 41 and 39 (before the weapons' early levels were retuned for the characters, issue #59, arm64: 39, 40 and 38; amd64: 43, 42 and 42; before bots played their skin's trait and signature weapon, issue #59, arm64: 40, 37 and 39; amd64: 39, 40 and 38).
 	if lived < seeds*11/16 {
 		t.Errorf("only %d of %d moving runs live to minute 9, want at least %d", lived, seeds, seeds*11/16)
 	}
@@ -1303,7 +1303,7 @@ func testLastMinutesStayTense(t *testing.T, ch int) {
 	crowd /= float64(max(lasted9, 1))
 	mid, late := hurtRate(runs, 5, 7), hurtRate(runs, 8, 10)
 	t.Logf("damage a minute: %.1f in minutes 5 to 7, %.1f in the climax; %d of %d runs fall below 60%% of their health in the climax, %d fall in it; %.1f monsters near in minute 9", mid, late, low, seeds, fell, crowd)
-	// Courtyard, forest and ruins, arm64: 39.9 and 88.0 a minute, 41 of 48 below 60%, 5 fall, 104 near; 33.2 and 81.4, 35, 10 and 79; 34.9 and 131.2, 35, 11 and 85. amd64: 41.8 and 84.8, 34, 7 and 106; 36.4 and 86.6, 32, 7 and 93; 41.3 and 140.7, 42, 16 and 88. arm64's courtyard falls (5) sit 1 run inside the band's lower edge, under the 2 every band keeps: since bots play their skin's trait and signature weapon (issue #59) the courtyard's climax ends fewer runs; see the PR for issue #59. Before the weapons were retuned for the characters, arm64: 45.1 and 91.5 a minute, 32 of 48 below 60%, 4 fall, 105 near; 33.5 and 86.8, 34, 7 and 86; 38.1 and 138.2, 38, 13 and 92. amd64: 43.0 and 87.7, 34, 5 and 100; 26.4 and 96.3, 34, 6 and 87; 41.2 and 125.0, 41, 13 and 85. Before bots played their skin's trait and signature weapon, arm64: 41.1 and 93.3 a minute, 34 of 48 below 60%, 7 fall, 106 near; 22.3 and 118.8, 39, 12 and 87; 56.4 and 125.0, 37, 13 and 94. amd64: 35.3 and 100.2, 37, 7 and 101; 27.9 and 90.5, 35, 12 and 87; 44.9 and 125.3, 35, 17 and 84. Before the forest's and the ruins' climax scales were raised (2.31 and 1.7, 2.18 and 1.63), the ruins' climax ended no more runs than the courtyard's on amd64: 8 against 7. On the single map, with the evolutions and the climax's scales 1 and 1 raised by 0.06 and 0.15 for each evolved weapon, arm64: 52.4 and 105.0 a minute (2.0 times), 30 of 48 below 60%, 8 fall, 100 near; amd64: 40.2 and 120.0 (2.99 times), 33, 14 and 105.
+	// Courtyard, forest and ruins, arm64: 38.4 and 84.9 a minute, 34 of 48 below 60%, 4 fall, 102 near; 21.8 and 92.7, 35, 8 and 86; 43.3 and 114.7, 39, 14 and 88. amd64: 38.8 and 91.4, 39, 5 and 99; 22.7 and 79.9, 34, 8 and 82; 39.8 and 118.0, 36, 18 and 80. The courtyard's falls (arm64 4, amd64 5) sit at and 1 run inside the band's lower edge, under the 2 every band keeps: since bots play their skin's trait and signature weapon (issue #59) the courtyard's climax ends fewer runs, and the weapons' retune for the characters keeps it there; see the PR for issue #59. With bots playing their skin's trait and signature weapon on the old weapons, arm64: 45.1 and 91.5 a minute, 32 of 48 below 60%, 4 fall, 105 near; 33.5 and 86.8, 34, 7 and 86; 38.1 and 138.2, 38, 13 and 92. amd64: 43.0 and 87.7, 34, 5 and 100; 26.4 and 96.3, 34, 6 and 87; 41.2 and 125.0, 41, 13 and 85. Before that, arm64: 41.1 and 93.3 a minute, 34 of 48 below 60%, 7 fall, 106 near; 22.3 and 118.8, 39, 12 and 87; 56.4 and 125.0, 37, 13 and 94. amd64: 35.3 and 100.2, 37, 7 and 101; 27.9 and 90.5, 35, 12 and 87; 44.9 and 125.3, 35, 17 and 84. Before the forest's and the ruins' climax scales were raised (2.31 and 1.7, 2.18 and 1.63), the ruins' climax ended no more runs than the courtyard's on amd64: 8 against 7. On the single map, with the evolutions and the climax's scales 1 and 1 raised by 0.06 and 0.15 for each evolved weapon, arm64: 52.4 and 105.0 a minute (2.0 times), 30 of 48 below 60%, 8 fall, 100 near; amd64: 40.2 and 120.0 (2.99 times), 33, 14 and 105.
 	if late < 1.5*mid || late < 15 {
 		t.Errorf("the climax deals %.1f damage a minute, minutes 5 to 7 %.1f; want at least 1.5 times as much and at least 15", late, mid)
 	}

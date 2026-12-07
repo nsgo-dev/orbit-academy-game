@@ -42,7 +42,7 @@ func TestBalanceMeta(t *testing.T) {
 		return n
 	}
 
-	// A new player clears the courtyard: arm64 15 of 24, amd64 13 (12 and 11 before the weapons were retuned for the characters, see below).
+	// A new player clears the courtyard: arm64 16 of 24, amd64 15 (12 and 11 before the weapons' early levels were retuned for the characters, see below).
 	fresh := followRuns(t, 0)
 	won := clears(fresh)
 	t.Logf("no meta, the hero: the courtyard cleared in %d of %d runs", won, chapterSeeds)
@@ -50,7 +50,7 @@ func TestBalanceMeta(t *testing.T) {
 		t.Errorf("a new player clears the courtyard in %d of %d runs, want at least 6", won, chapterSeeds)
 	}
 
-	// Earnings: a clear earns 69.7 on arm64 and 69.1 on amd64 on average without the first-clear bonus, about the 71 issue #59 priced the shop for, and a fall 40.7 and 36.6 (at 8:37 and 8:00 on average): a run earns 58.8 and 54.2, so the shop and every character take 38 and 41 runs (before the weapons were retuned, a clear earned 72.7 and 70.5 and the whole took 37 and 39 runs). The band is centred on the issue's 71, about 20% either side; at the first pass (1 for every 20 s survived, 3 for each altar) a clear earned 91 and 88.
+	// Earnings: a clear earns 70.3 on arm64 and 68.1 on amd64 on average without the first-clear bonus, about the 71 issue #59 priced the shop for, and a fall 45.2 and 48.9 (at 9:15 and 10:17 on average): a run earns 62.0 and 60.9, so the shop and every character take 36 and 37 runs (before the weapons were retuned, a clear earned 72.7 and 70.5 and the whole took 37 and 39 runs). The band is centred on the issue's 71, about 20% either side; at the first pass (1 for every 20 s survived, 3 for each altar) a clear earned 91 and 88.
 	var clearSum, lossSum, lossSecs float64
 	var parts [2][3]float64
 	nLoss := 0
@@ -90,7 +90,7 @@ func TestBalanceMeta(t *testing.T) {
 		}
 	}
 
-	// Every character clears the courtyard about as often as the hero, within the issue's 4 runs in 24, on charSeeds seeds, so the band is the same share of 48 runs (on 24 seeds one character's count swings by about 4 between versions of the sim, as much as the band). arm64: frog 31, cat 25, bear 34 and bunny 30 of 48, the hero 31; amd64: frog 29, cat 23, bear 31 and bunny 26, the hero 27, so arm64's cat sits 2 runs from the band's edge and every other count 4 or more from it. A character's clears follow its signature weapon as its first weapon, not its trait: with the old weapons, over 160 other seeds (1001 to 1160, amd64), the hero (star) cleared 99, bear (lolly) 96, frog (bubble) 79, cat (yoyo) 77 and bunny (zap) 69, and no trait of the issue's kind moved a character by more than about 5. So the weapons' early levels are retuned (sim/data.yaml, DESIGN.md Characters): zap's levels 1 to 5, yoyo's and bubble's 1 to 3 raised, lolly's 1 to 3 and star's 2 to 5 lowered; over the same 160 seeds the hero clears 84, frog 97, cat 83, bear 101 and bunny 96 on arm64, and 93, 92, 92, 100 and 80 on amd64 (a count over 160 seeds moves by about 6 by chance alone).
+	// Every character clears the courtyard about as often as the hero, within the issue's 4 runs in 24, on charSeeds seeds, so the band is the same share of 48 runs (on 24 seeds one character's count swings by about 4 between versions of the sim, as much as the band). arm64: frog 23, cat 26, bear 28 and bunny 24 of 48, the hero 29; amd64: frog 26, cat 26, bear 35 and bunny 19, the hero 26, so amd64's bear is over the band and its bunny 1 run inside it. Over 160 other seeds (1001 to 1160, amd64) the hero clears 99, bear 96, frog 79, cat 77 and bunny 69: a character's clears follow its signature weapon (star and lolly lead, zap trails), not its trait. With bear's trait at +0, +10 or +20 health it clears 91 to 96, the hero's altar trait at 0%, 10% or 20% moves the hero by 1, and bunny's shard trait at x0.85, x0.55 or x0.4 leaves it at 63 to 69, so no trait within the issue's kind closes the gap; the signature weapons' early levels do (zap x1.8 on levels 1 to 5, yoyo x1.2 and bubble x1.25 on levels 1 to 3 brought all five within 13 runs in 160), which is a balance decision for the weapons, recorded in the PR for issue #59.
 	hero := append(slices.Clone(fresh), balanceRunsFrom(t, "hero", 0, chapterSeeds+1, charSeeds-chapterSeeds, length+120, playFollow, DefaultData, func(*Data) PlayerSpec { return HumanSpec("me") })...)
 	heroWon := clears(hero)
 	const charBand = charSeeds * 4 / 24
@@ -105,7 +105,7 @@ func TestBalanceMeta(t *testing.T) {
 		}
 	}
 
-	// The whole shop: arm64 courtyard 22, ruins 18; amd64 17 and 15 (before the weapons were retuned, 18 and 16; 19 and 18). arm64's courtyard sits at the band's edge, under the 2 every band keeps: see the PR for issue #59.
+	// The whole shop: arm64 courtyard 21, ruins 14; amd64 21 and 11 (before the weapons were retuned, 18 and 16; 19 and 18). The courtyard sits 1 run from the band's edge on both, under the 2 every band keeps: see the PR for issue #59.
 	full := func(d *Data) PlayerSpec { return d.LoadoutSpec("me", fullMeta(d, d.Characters[0].Skin)) }
 	for _, b := range []struct {
 		ch, min, max int
@@ -118,7 +118,7 @@ func TestBalanceMeta(t *testing.T) {
 		}
 	}
 
-	// The whole shop standing still from minute 5 still falls: arm64 24 of 24 at 334 s at the median, amd64 24 at 333 s.
+	// The whole shop standing still from minute 5 still falls: arm64 24 of 24 at 334 s at the median, amd64 24 at 334 s.
 	still := balanceRunsAs(t, "meta-still", 0, chapterSeeds, length, playStop, DefaultData, full)
 	fell := 0
 	var deaths []float64
