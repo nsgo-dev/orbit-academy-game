@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nsgo-dev/game"
+	"github.com/nsgo-dev/game/pkg/gameloop"
 	"github.com/nsgo-dev/game/pkg/gameui"
 	"github.com/nsgo-dev/game/pkg/input"
 	"github.com/nsgo-dev/game/pkg/l10n"
@@ -137,7 +137,7 @@ type orbitGame struct {
 	touch   *input.TouchControls
 	haptics *input.Haptics
 	sounds  *sounds
-	loop    *game.Loop
+	loop    *gameloop.Loop
 
 	// desktop is whether the game runs in a desktop window, which caps and throttles its drawing (followLifecycle).
 	desktop      bool
@@ -248,7 +248,7 @@ type orbitGame struct {
 	frame *core.Signal[uint64]
 }
 
-// Root is the game's root NSGo component: a full-screen Canvas driven by a fixed-step game.Loop, drawing the world, the HUD and the menus. proj is the parsed game.yaml; files hold the data the view reads as it starts, at their paths from the project root: ui/*.screen.yaml, ui/strings.*.yaml, ui/controls.touch.yaml, the JSON of the atlases under resources/sprites/chars and resources/sprites/monsters, and resources/ground/*.jpg. serverURL is the online leaderboard's server (cmd/orbit-server), empty for none.
+// Root is the game's root NSGo component: a full-screen Canvas driven by a fixed-step gameloop.Loop, drawing the world, the HUD and the menus. proj is the parsed game.yaml; files hold the data the view reads as it starts, at their paths from the project root: ui/*.screen.yaml, ui/strings.*.yaml, ui/controls.touch.yaml, the JSON of the atlases under resources/sprites/chars and resources/sprites/monsters, and resources/ground/*.jpg. serverURL is the online leaderboard's server (cmd/orbit-server), empty for none.
 func Root(cx *core.Scope, proj *project.File, files fs.FS, serverURL string) core.Node {
 	return root(cx, gameOptions{seed: uint64(time.Now().UnixNano()), project: proj, files: files, serverURL: serverURL}, nil)
 }
@@ -364,7 +364,7 @@ func newOrbitGame(cx *core.Scope, opts gameOptions) (*orbitGame, error) {
 	})
 	g.startOnline()
 
-	g.loop = &game.Loop{
+	g.loop = &gameloop.Loop{
 		Rate:      stepRate,
 		Immersive: true,
 		Update:    g.update,

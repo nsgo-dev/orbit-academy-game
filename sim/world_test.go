@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/random"
+	"github.com/nsgo-dev/game/pkg/random/randomtest"
 )
 
 func chunkState(t *testing.T, w *World, k ChunkKey) ChunkState {
@@ -570,7 +570,7 @@ func TestDeterminism(t *testing.T) {
 			return w.Checksum()
 		}
 	}
-	random.AssertDeterministicSteps(t, 3*60*d.World.TickRate, run, nil)
+	randomtest.AssertDeterministicSteps(t, 3*60*d.World.TickRate, run, nil)
 
 	// A different seed diverges.
 	a, b := run(), func() func(int) uint64 {
@@ -666,7 +666,7 @@ func TestDeterminismThroughTheHazards(t *testing.T) {
 				var effects [EffectField + 1]bool
 				full, runs := false, 0
 				var first *World
-				random.AssertDeterministicSteps(t, steps, func() func(int) uint64 {
+				randomtest.AssertDeterministicSteps(t, steps, func() func(int) uint64 {
 					w, inputs := start()
 					if runs++; runs == 1 {
 						first = w
