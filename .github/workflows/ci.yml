@@ -1,6 +1,6 @@
 name: CI
 
-# Checks and tests the game with the NSGo and game toolchains on GitHub-hosted runners: Linux runs the checks, the headless tests and the other targets' compile checks, and keeps the web build within its size budget and the WeChat mini game within WeChat's package limits; macOS checks the Apple targets and runs the tests there too.
+# Checks and tests the game with the NSGo and game toolchains on GitHub-hosted runners, or on Cirun Spot VMs for the Linux jobs when the repository sets NSGO_TEST_RUNNER: Linux runs the checks, the headless tests and the other targets' compile checks, and keeps the web build within its size budget and the WeChat mini game within WeChat's package limits; macOS checks the Apple targets and runs the tests there too.
 on:
   push:
     branches:
@@ -18,7 +18,8 @@ permissions:
 jobs:
   linux:
     name: Linux
-    runs-on: ubuntu-24.04
+    # NSGO_TEST_RUNNER=cirun-linux moves this job to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's 20 shared runners; the run ID suffix ties each VM to its job, and fork pull requests get no repository variables and keep the hosted runner.
+    runs-on: ${{ vars.NSGO_TEST_RUNNER && format('{0}--{1}', vars.NSGO_TEST_RUNNER, github.run_id) || 'ubuntu-24.04' }}
     timeout-minutes: 70
     steps:
       - name: Check out
@@ -74,7 +75,8 @@ jobs:
 
   minigame:
     name: WeChat mini game
-    runs-on: ubuntu-24.04
+    # NSGO_TEST_RUNNER moves this job to a Cirun Spot VM too.
+    runs-on: ${{ vars.NSGO_TEST_RUNNER && format('{0}--{1}', vars.NSGO_TEST_RUNNER, github.run_id) || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - name: Check out
