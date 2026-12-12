@@ -321,7 +321,7 @@ Audio: `resources/audio/theme.m4a` (light adventurous fantasy orchestral loop, A
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every pull request and every push to `main`, on GitHub-hosted runners with the Go version `go.mod` names and the module cache kept between runs:
+`.github/workflows/ci.yml` runs on every pull request and every push to `main`, on GitHub-hosted runners (the repository variable `NSGO_TEST_RUNNER=cirun-linux` moves the Linux jobs to GCP Spot VMs defined in `nsgo-dev/.cirun`, outside the organization's shared runners; fork pull requests keep the hosted ones) with the Go version `go.mod` names and the module cache kept between runs:
 
 - `Linux` (Ubuntu 24.04): `go tool nsgo check`, `go tool nsgo test ./... -- -timeout=35m` (the balance tests, played in each chapter, take about twenty minutes there, twice go test's default timeout; the job may take 45 minutes), `go tool game check`, `go tool nsgo check -target web,windows,android`, a web build whose bundle size goes to the run's summary, and `go tool game size`, which builds the WebAssembly and fails when it exceeds `benchmarks/web-budget.json` (the budget of 32.89 MiB raw and 7.90 MiB gzipped was set at 32.25 MiB raw and 7.75 MiB gzipped measured, plus 2%; the build now measures 27.46 MiB raw and 6.59 MiB gzipped, the headroom kept for the chapters, meta progression and danger levels).
 - `macOS` (macOS 15): `go tool nsgo check -target macos,ios` and `go tool nsgo test ./... -- -timeout=35m`.
