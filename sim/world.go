@@ -831,11 +831,9 @@ func circleBounds(c Vec, r float64) core.Bounds {
 	}
 }
 
-// The rebuild functions below insert from the highest index down. game/pkg/spatial's Hash lists a cell's entries newest first as of game v0.5.4 (the game revision before it listed them oldest first), so inserting in reverse keeps each query's results in ascending index order within a cell, the order the sim's balance is tuned on.
-
 func (w *World) rebuildPlayerHash() {
 	w.playerHash.Clear()
-	for i := len(w.players) - 1; i >= 0; i-- {
+	for i := range w.players {
 		p := &w.players[i]
 		if p.Alive {
 			w.playerHash.Insert(uint32(i), circleBounds(p.Pos, p.Radius))
@@ -845,7 +843,7 @@ func (w *World) rebuildPlayerHash() {
 
 func (w *World) rebuildMonsterHash() {
 	w.monsterHash.Clear()
-	for i := len(w.monsters) - 1; i >= 0; i-- {
+	for i := range w.monsters {
 		m := &w.monsters[i]
 		if m.alive {
 			w.monsterHash.Insert(uint32(i), circleBounds(m.Pos, m.Radius))
@@ -855,7 +853,7 @@ func (w *World) rebuildMonsterHash() {
 
 func (w *World) rebuildPickupHash() {
 	w.pickupHash.Clear()
-	for i := len(w.pickups) - 1; i >= 0; i-- {
+	for i := range w.pickups {
 		pk := &w.pickups[i]
 		if !pk.gone {
 			w.pickupHash.Insert(uint32(i), circleBounds(pk.Pos, pk.Radius))
@@ -865,7 +863,7 @@ func (w *World) rebuildPickupHash() {
 
 func (w *World) rebuildItemHash() {
 	w.itemHash.Clear()
-	for i := len(w.items) - 1; i >= 0; i-- {
+	for i := range w.items {
 		it := &w.items[i]
 		w.itemHash.Insert(uint32(i), circleBounds(it.Pos, it.Radius))
 	}
