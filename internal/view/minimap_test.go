@@ -156,6 +156,9 @@ func TestMinimapMarksRivalsBossesAndChests(t *testing.T) {
 
 	p := g.projection(g.viewSize(), 1)
 	d := &core.Drawing{}
+	// With the player's own motion setting the radar reads no system setting: a test build of NSGo checks which goroutine reads a signal outside a commit, and that check allocates where the game's frames, drawn in a commit, do not.
+	motion := false
+	g.prof.ReduceMotion = &motion
 	g.drawMinimap(d, p, h, 1)
 	if allocs := testing.AllocsPerRun(20, func() {
 		d.Reset()

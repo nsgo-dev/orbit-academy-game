@@ -8,3 +8,4 @@ dist/
 ._*
 Thumbs.db
 desktop.ini
+*.test
