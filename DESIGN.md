@@ -23,15 +23,7 @@ The approved target is concept `n4_academy` ("magic academy fantasy"): bright we
 
 ## Architecture
 
-Three layers, so the rules can later run on a server with `netplay` + `gameserver` by only changing where inputs come from:
-
-- `sim/` — the whole game rules, pure and deterministic. It may import the game layer's headless packages (`spawn`, `spatial`, `loot`, `random`, `math2d`) and `go.yaml.in/yaml/v3`; it must not import NSGo UI packages, sound, input or the view. `World.Step(inputs)` advances one fixed 1/60 s tick given one `Input` per player. Same seed + same inputs = same world, bit for bit.
-- `bot/` — AI players. `bot.Think(view sim.View, id sim.PlayerID, mem *bot.Memory) sim.Input` decides an input from what that player could see (a radius around them), never from hidden state. Deterministic (its own `random.Stream` seeded from the player id).
-- `internal/view/` — the view: camera, rendering, juice, joystick and keyboard input, HUD, screens, sound, saves. It is one package because the loop, the drawing and the HUD all work on the one `orbitGame` state; its only export is `Root(cx, project, files, serverURL)`. It embeds nothing: it reads its data from the `fs.FS` it is given.
-- `main` package, at the root — `main.go`, the parsed `game.yaml` (`project.go`) and `files.go`, which embeds the data the view reads as it starts (`ui/*.screen.yaml`, `ui/strings.*.yaml`, `ui/controls.touch.yaml`, the atlases' JSON, the title art's blurred thumbnail) and hands it to `view.Root`; every image, the ground textures included, stays in `resources/` and loads from there (Loading, under Title). `ui/`, `resources/`, `assets/`, `game.yaml` and `nsgo.yaml` stay at the root, where the game and NSGo tools expect them, and `go:embed` cannot reach a parent directory. The view's tests read the same files from the project directory, so they skip where it is not readable, as on a phone, a simulator or the web under `nsgo test -target`.
-- Online — `internal/online/` is the game's client of the online backend (a guest account, its username, run submissions, board pages) with no NSGo state, so the view runs its calls off the engine goroutine; `internal/server/` composes the backend from the game layer's `accounts`, `leaderboard/selfhost` and `backend` packages with SQLite stores, and `cmd/orbit-server` runs it (`docs/deploy-server.md`). The server URL is `main.serverURL`, settable with `-ldflags -X` and, where there is an environment, `ORBIT_ACADEMY_SERVER`.
-
-Tunables live in `sim/data.yaml` (embedded, `version: 5`, as every chapter file, unknown fields refused, canonical round trip): weapons and their level tables, monsters, pickups and drop tables, danger tiers, bot settings. Code never hard-codes a balance number that belongs there.
+The code layout, the layers' boundaries and CI are in [ARCHITECTURE.md](ARCHITECTURE.md). Balance numbers live in `sim/data.yaml` and `sim/chapters/`, never in code.
 
 ## World
 
@@ -318,12 +310,3 @@ UI: panels and slots are drawn in code (navy with gold trim). `resources/ui/titl
 Audio: `resources/audio/theme.m4a` (light adventurous fantasy orchestral loop, AAC-LC 128 kb/s stereo, 72.0 s, 1.17 MB, seamless when the player honours the m4a edit list) and short 16-bit mono 44.1 kHz wavs, peak-normalised to -1 dBFS (loudness varies from -11 to -21 LUFS, so set per-effect volume in code): `resources/audio/hit.wav`, `resources/audio/heavy.wav`, `resources/audio/clang.wav`, `resources/audio/pickup.wav`, `resources/audio/levelup.wav`, `resources/audio/hurt.wav`, `resources/audio/zap.wav`, `resources/audio/swish.wav`, `resources/audio/chest.wav`, `resources/audio/lose.wav` (0.5-1.48 s). The result card's tick, chime, sparkle and whoosh and a weapon's shatter are synthesized in code at load time (`internal/view/synth.go`: bell partials and seeded noise, peak-normalised to -1 dBFS, the same on every load), so the web downloads no files for them; `resources/CREDITS.md` lists their loudness.
 
 `assets/Icon.png` — 1024x1024 opaque app icon: the hero's face with a ring of cyan blades. `resources/CREDITS.md` — the credits above.
-
-## Continuous integration
-
-`.github/workflows/ci.yml` runs on every pull request and every push to `main`, on GitHub-hosted runners (the repository variable `NSGO_TEST_RUNNER=cirun-linux` moves the Linux jobs to GCP Spot VMs defined in `nsgo-dev/.cirun`, outside the organization's shared runners; fork pull requests keep the hosted ones) with the Go version `go.mod` names and the module cache kept between runs:
-
-- `Linux` (Ubuntu 24.04): `go tool nsgo check`, `go tool nsgo test ./... -- -timeout=35m` (the balance tests, played in each chapter, take about twenty minutes there, twice go test's default timeout; the job may take 45 minutes), `go tool game check`, `go tool nsgo check -target web,windows,android`, a web build whose bundle size goes to the run's summary, and `go tool game size`, which builds the WebAssembly and fails when it exceeds `benchmarks/web-budget.json` (the budget of 32.89 MiB raw and 7.90 MiB gzipped was set at 32.25 MiB raw and 7.75 MiB gzipped measured, plus 2%; the build now measures 27.46 MiB raw and 6.59 MiB gzipped, the headroom kept for the chapters, meta progression and danger levels).
-- `macOS` (macOS 15): `go tool nsgo check -target macos,ios` and `go tool nsgo test ./... -- -timeout=35m`.
-
-Both are required status checks on `main`.

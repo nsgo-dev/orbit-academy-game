@@ -4,3 +4,7 @@ dist/
 # The binary go build writes at the root.
 /orbit-academy
 /orbit-academy.exe
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
