@@ -9,7 +9,7 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // mapScene is a fight for the radar: the hero mid-run beside a chest, a weaker student and a stronger one in range, a third far beyond the rim, and the boss come early.

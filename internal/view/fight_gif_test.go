@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/nsgo-dev/game/pkg/gametest"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // gifFrameRate is how many frames a second the fight preview records.

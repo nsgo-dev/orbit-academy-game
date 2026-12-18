@@ -4,7 +4,7 @@ import (
 	"image"
 
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // groundTexels is the side of a ground texture, in pixels.

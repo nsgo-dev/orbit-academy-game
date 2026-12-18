@@ -7,8 +7,8 @@ import (
 	"github.com/nsgo-dev/game/pkg/gameui"
 	"github.com/nsgo-dev/game/pkg/l10n"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/bot"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/bot"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // The minimap is a round radar on the HUD, centred on the hero with north up, showing minimapRange world units around them: the other students as dots coloured by whether the hero can take them, the leader ringed in gold, bosses, elites and chests as icons, and the danger tiers' edges as rings. What lies beyond its rim clamps to the rim as a pip in its direction. It reads the sim's view each frame and keeps nothing but its reused blip list and its screen reader summary.

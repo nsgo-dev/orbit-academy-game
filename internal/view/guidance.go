@@ -6,7 +6,7 @@ import (
 
 	"github.com/nsgo-dev/game/pkg/l10n"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // Guidance: what tells the player where to go and how ready they are. The landmarks stand in the world (a star altar's circle and its hold on the ground, the altar and the vault upright among the decorations), the objective line under the health bar says what to do next, an arrow at the screen's edge points to it with the distance, and from the countdown on two more lines count down to the final boss and set the hero's power beside the power it recommends.

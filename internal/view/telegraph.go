@@ -5,7 +5,7 @@ import (
 
 	"github.com/nsgo-dev/game/pkg/sprite"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // The telegraphs: what the view draws so a player sees an attack or a boss coming before it lands. A boss's warning (sim.EventWarning, Data.Events.WarnSeconds ahead) shows a rune on the ground where it will appear, a violet glow along the screen's edges and an arrow at the edge pointing to the rune; a charger's wind-up draws the lane it is about to charge along; an elite wears a gold rim; a sigil shows the circle it will burst over, filling as it nears; a hero who lingers wears a ring that deepens the longer they stay.

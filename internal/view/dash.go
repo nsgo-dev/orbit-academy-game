@@ -9,7 +9,7 @@ import (
 	"github.com/nsgo-dev/game/pkg/input"
 	"github.com/nsgo-dev/game/pkg/sprite"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // The dash: its press, its touch button or HUD dial with the cooldown ring, its node for screen readers, the afterimages a dashing student leaves and its sound.

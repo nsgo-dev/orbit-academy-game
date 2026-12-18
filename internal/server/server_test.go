@@ -15,7 +15,7 @@ import (
 	"github.com/nsgo-dev/game/pkg/online/accounts"
 	"github.com/nsgo-dev/game/pkg/online/accounts/authtoken"
 	"github.com/nsgo-dev/game/pkg/online/leaderboard/selfhost"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // deployConfigs reads the configurations the deploy guide installs.

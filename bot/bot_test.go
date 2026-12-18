@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/nsgo-dev/game/pkg/loot"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // quietData returns the default data with no monster spawns and no landmarks; pickups also go when noPickups is set, so a test controls every entity.

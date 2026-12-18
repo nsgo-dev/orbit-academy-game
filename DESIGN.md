@@ -4,7 +4,7 @@ Objectives give the run a path outward (`objectives` in each chapter's file, `si
 
 From 2:00 before the final boss (`run.countdownSeconds`), the HUD counts down to it, naming the chapter's final boss ("星蚀巨像将在 1:47 后降临") and sets the hero's power, the sum of their weapon levels, beside the power the boss asks for (`run.recommendedPower`: 36), and their starlight beside the starlight it asks for (`run.recommendedStarlight`: 4): "战力 38/推荐 36 · 星辉 1/4", gold when the hero holds both, pink when they fall short of either, so a player knows whether to push out or gear up.
 
-The display name is 星环学院 / Orbit Academy; the repository and module are `nsgo-dev/orbit-academy`.
+The display name is 星环学院 / Orbit Academy; the repository and module are `nsgo-dev/orbit-academy-game`.
 
 An original top-down 2D arena survival game on endless maps, in a bright anime fantasy style. You walk an academy mage through three chapters, each a map of its own with its own final boss: the sunlit academy courtyard, the enchanted forest and the crystal ruins, each opened by clearing the one before; enchanted weapons orbit you on their own. Monsters swarm in and other students (AI-controlled for now, playing by exactly the same rules: the same character traits and the same permanent upgrades as the human, see Bots) roam the same map. Weapons hit whatever they touch. Pickups lying around and dropped by the defeated make your weapons stronger or give you new kinds. Stay alive, grow your orbiting arsenal, knock out rivals. Every run, won or lost, earns starlight to spend between runs on permanent upgrades and on unlocking the other students as playable characters (see Characters and meta progression).
 

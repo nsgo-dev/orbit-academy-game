@@ -9,8 +9,8 @@ import (
 	"github.com/nsgo-dev/game/pkg/gameui"
 	"github.com/nsgo-dev/game/pkg/sprite"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/bot"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/bot"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // weaponArt is how a weapon kind's item is drawn: its largest side as a multiple of the item's hit radius, and how it turns.

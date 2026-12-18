@@ -4,7 +4,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/nsgo-dev/orbit-academy/internal/online"
+	"github.com/nsgo-dev/orbit-academy-game/internal/online"
 )
 
 // serverURL is the online leaderboard's server (cmd/orbit-server). A build points the game at another one with -ldflags "-X main.serverURL=https://api.example.com", or plays without one with -ldflags "-X main.serverURL=".

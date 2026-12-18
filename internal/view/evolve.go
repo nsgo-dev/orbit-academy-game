@@ -5,7 +5,7 @@ import (
 
 	"github.com/nsgo-dev/game/pkg/l10n"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // The evolved weapons (sim.Data.Evolutions) each have their own picture, resources/sprites/weapons/<id>.png, drawn in place of the weapon's own (art.weaponImage): an evolved weapon's icon stands on a gold halo with a four-pointed star at its top right, and its pattern's effects (sim.View.EffectAt) are light drawn on the world. The player side's colours stay blue, white and gold, so a meteor's mark never reads as a sigil's crimson disc and gold rune.

@@ -1,4 +1,4 @@
-module github.com/nsgo-dev/orbit-academy
+module github.com/nsgo-dev/orbit-academy-game
 
 go 1.27.5
 

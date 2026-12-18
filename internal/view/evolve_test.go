@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // evolveHero is the mid-run hero with its star at its most and its catalyst held, so the next chest offers its evolution, and its storm crystal at the catalyst level without its catalyst, so a card of that catalyst is marked.
