@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/gameui"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/nsgo-game/pkg/gameui"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // TestGroundTileScale checks that a ground tile is drawn at a scale where its texture's details read smaller than a student: a tile spans well under four student heights.

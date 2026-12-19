@@ -17,10 +17,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/gametest"
+	"github.com/nsgo-dev/nsgo-game/pkg/gametest"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // shotsDir is where the review renders go, .game/shots under the project root; .game/ is ignored by Git.

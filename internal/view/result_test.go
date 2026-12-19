@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/gameui"
-	"github.com/nsgo-dev/game/pkg/l10n"
+	"github.com/nsgo-dev/nsgo-game/pkg/gameui"
+	"github.com/nsgo-dev/nsgo-game/pkg/l10n"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // TestResultShowsKillerRankAndBuild lets a rival fell the hero and checks the result: the score counting up to the run's score, who felled the hero, the hero's place in the standings, the monsters and students defeated, and the build named tile by tile for screen readers.

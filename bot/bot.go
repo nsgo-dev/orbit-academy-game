@@ -4,8 +4,8 @@ package bot
 import (
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/random"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/nsgo-game/pkg/random"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // Memory is one bot's state between ticks: its random stream, pending decisions, committed target and steering. The zero value is ready to use; a Memory belongs to one player and resets itself when used for another.

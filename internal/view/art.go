@@ -13,9 +13,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/sprite"
+	"github.com/nsgo-dev/nsgo-game/pkg/sprite"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // imageRef is one image in resources/ with its size in pixels.

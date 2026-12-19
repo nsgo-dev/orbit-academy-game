@@ -3,7 +3,7 @@ package view
 import (
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/sound"
+	"github.com/nsgo-dev/nsgo-game/pkg/sound"
 )
 
 // The result card's sounds are synthesized here rather than shipped as files: a few short tones and a breath of noise cost a few lines of code where files would cost downloads on the web. Each returns mono samples at synthRate, peak-normalized to -1 dBFS as the shipped effects are (CREDITS.md), the same on every call.

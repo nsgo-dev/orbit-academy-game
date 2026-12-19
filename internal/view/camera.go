@@ -3,9 +3,9 @@ package view
 import (
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/gameui"
+	"github.com/nsgo-dev/nsgo-game/pkg/gameui"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // Camera spans in world units along the view's shorter side: DESIGN.md's World section shows about 420 units on phones and 520 on tablets and desktops. Measuring the shorter side keeps a phone held upright (a mobile browser does not lock the orientation outside full screen) from zooming in until the hero fills the screen.

@@ -8,10 +8,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/nsgo-dev/game/pkg/gameui"
-	"github.com/nsgo-dev/game/pkg/l10n"
+	"github.com/nsgo-dev/nsgo-game/pkg/gameui"
+	"github.com/nsgo-dev/nsgo-game/pkg/l10n"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // screenFiles are the screens the game builds, by name.
@@ -300,7 +300,7 @@ func buildScreens(files fs.FS, class gameui.DeviceClass, locale string, onClick 
 	return s, nil
 }
 
-// volumeSlider puts a slider from 0 to 100 percent in place of the button with id on b, a layout of the settings, which the screen file lays out: the screen format has no slider node, so the file holds a button of the slider's size, place and focus order, and the slider takes its place in the panel, the focus order and the menu's up and down steps. Its label names the volume with the percent; a screen reader hears it as an adjustable value named by nameKey. Remove once screen files have slider nodes (https://github.com/nsgo-dev/game/issues/1344).
+// volumeSlider puts a slider from 0 to 100 percent in place of the button with id on b, a layout of the settings, which the screen file lays out: the screen format has no slider node, so the file holds a button of the slider's size, place and focus order, and the slider takes its place in the panel, the focus order and the menu's up and down steps. Its label names the volume with the percent; a screen reader hears it as an adjustable value named by nameKey. Remove once screen files have slider nodes (https://github.com/nsgo-dev/nsgo-game/issues/1344).
 func (s *screens) volumeSlider(b *gameui.BuiltScreen, id, nameKey string) (*gameui.Slider, error) {
 	old := button(b, id)
 	if old == nil {
@@ -358,7 +358,7 @@ type sliderKey struct {
 	key    string
 }
 
-// nameSlider names a volume slider in the screens' language. The label is laid out at its widest, so the track stays put as the percent changes, and drawn with the percent the slider holds. The slider has no value text of its own, and its track starts after the label (https://github.com/nsgo-dev/game/issues/2787).
+// nameSlider names a volume slider in the screens' language. The label is laid out at its widest, so the track stays put as the percent changes, and drawn with the percent the slider holds. The slider has no value text of its own, and its track starts after the label (https://github.com/nsgo-dev/nsgo-game/issues/2787).
 func (s *screens) nameSlider(sl *gameui.Slider, nameKey string) {
 	name := s.t(nameKey)
 	s.sliderNames[sl] = name

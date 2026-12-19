@@ -8,11 +8,11 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/nsgo-dev/game/pkg/gameui"
-	"github.com/nsgo-dev/game/pkg/l10n"
+	"github.com/nsgo-dev/nsgo-game/pkg/gameui"
+	"github.com/nsgo-dev/nsgo-game/pkg/l10n"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // TestMenusStackOnAnUprightPhone opens the pause menu, the settings, the language menu and the leaderboard on a phone held upright: each shows its stacked layout, the arrows step through its buttons and sliders in the order they show from top to bottom and left to right, the focus stays on its node as the phone turns either way, and a screen reader reads the menu in the order it shows, which for all but the settings is the order it reads the landscape layout in. The landscape settings read across their two columns row by row while their focus goes down one column and then the other; stacked in one column they read, and step, down the left column and then the right.

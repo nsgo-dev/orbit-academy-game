@@ -3,7 +3,7 @@
 package view
 
 import (
-	"github.com/nsgo-dev/game/pkg/mcp"
+	"github.com/nsgo-dev/nsgo-game/pkg/mcp"
 	"github.com/nsgo-dev/nsgo/core"
 )
 

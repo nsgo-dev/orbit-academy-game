@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // ultrawide is a 3440x1440 desktop monitor, the widest view the ground has to tile.

@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/nsgo-dev/game/pkg/spawn"
+	"github.com/nsgo-dev/nsgo-game/pkg/spawn"
 )
 
 // noBossData is the default data with a human that cannot die and no boss, so every monster spawn comes from a director.

@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/gameui"
-	"github.com/nsgo-dev/game/pkg/l10n"
+	"github.com/nsgo-dev/nsgo-game/pkg/gameui"
+	"github.com/nsgo-dev/nsgo-game/pkg/l10n"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // The result card comes in in stages, counted in steps from when it shows (resultSteps): the panel and the title, the score counting up while the stat tiles and the build come in one by one, then the record or the best and the tip once the score lands. With reduced motion it all shows at once.

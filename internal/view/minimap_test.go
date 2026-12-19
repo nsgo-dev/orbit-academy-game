@@ -9,7 +9,7 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // mapScene is a fight for the radar: the hero mid-run beside a chest, a weaker student and a stronger one in range, a third far beyond the rim, and the boss come early.
@@ -156,6 +156,9 @@ func TestMinimapMarksRivalsBossesAndChests(t *testing.T) {
 
 	p := g.projection(g.viewSize(), 1)
 	d := &core.Drawing{}
+	// With the player's own motion setting the radar reads no system setting: a test build of NSGo checks which goroutine reads a signal outside a commit, and that check allocates where the game's frames, drawn in a commit, do not.
+	motion := false
+	g.prof.ReduceMotion = &motion
 	g.drawMinimap(d, p, h, 1)
 	if allocs := testing.AllocsPerRun(20, func() {
 		d.Reset()

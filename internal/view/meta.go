@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // Why a purchase in the shop or on the loadout menu was refused; a read-only session refuses with errProfileReadOnly.

@@ -14,14 +14,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/l10n"
-	"github.com/nsgo-dev/game/pkg/online/accounts"
-	"github.com/nsgo-dev/game/pkg/online/accounts/authtoken"
-	"github.com/nsgo-dev/game/pkg/online/leaderboard/selfhost"
+	"github.com/nsgo-dev/nsgo-game/pkg/l10n"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/accounts"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/accounts/authtoken"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/leaderboard/selfhost"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/orbit-academy/internal/online"
-	"github.com/nsgo-dev/orbit-academy/internal/server"
+	"github.com/nsgo-dev/orbit-academy-game/internal/online"
+	"github.com/nsgo-dev/orbit-academy-game/internal/server"
 )
 
 // testServer is the online backend in process, with the deploy configurations, behind a switch that makes it answer 503 as a proxy does when the backend is down.

@@ -3,7 +3,7 @@ package sim
 import (
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/spawn"
+	"github.com/nsgo-dev/nsgo-game/pkg/spawn"
 )
 
 // minutes returns the simulated time in minutes.

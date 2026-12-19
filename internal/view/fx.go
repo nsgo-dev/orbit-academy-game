@@ -4,7 +4,7 @@ import (
 	"math"
 
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/orbit-academy/sim"
+	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 
 // Effect colours. The player side is blue, white and gold; pickups are gold or cyan. Each monster kind has its own body colour, but the enemy side's effects keep one colour for every kind, as part of the cue all monsters share: a monster's bite flashes crimson and a kill pops a violet ring and motes, never blue or cyan.

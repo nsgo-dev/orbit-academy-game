@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/loot"
-	"github.com/nsgo-dev/game/pkg/random"
-	"github.com/nsgo-dev/game/pkg/spatial"
-	"github.com/nsgo-dev/game/pkg/spawn"
+	"github.com/nsgo-dev/nsgo-game/pkg/loot"
+	"github.com/nsgo-dev/nsgo-game/pkg/random"
+	"github.com/nsgo-dev/nsgo-game/pkg/spatial"
+	"github.com/nsgo-dev/nsgo-game/pkg/spawn"
 	"github.com/nsgo-dev/nsgo/core"
 )
 

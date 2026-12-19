@@ -16,7 +16,7 @@ import (
 	"golang.org/x/time/rate"
 )
 
-// rpcCORS answers browsers from origins for the backend's own RPCs, which package backend serves without CORS (see the report on nsgo-dev/game); the mounted account and leaderboard handlers answer for themselves, so other paths pass through untouched.
+// rpcCORS answers browsers from origins for the backend's own RPCs, which package backend serves without CORS (see the report on nsgo-dev/nsgo-game); the mounted account and leaderboard handlers answer for themselves, so other paths pass through untouched.
 func rpcCORS(origins []string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")

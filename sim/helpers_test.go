@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nsgo-dev/game/pkg/loot"
+	"github.com/nsgo-dev/nsgo-game/pkg/loot"
 )
 
 // quietData returns the default data with no monster spawns, no landmarks and no chunk pickups, so a test controls every entity.
