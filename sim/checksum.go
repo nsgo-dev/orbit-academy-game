@@ -5,7 +5,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/nsgo-dev/game/pkg/random"
+	"github.com/nsgo-dev/nsgo-game/pkg/random"
 )
 
 // hasher is FNV-1a over 64-bit words.

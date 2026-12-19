@@ -7,8 +7,8 @@ import (
 	"io"
 	"slices"
 
-	"github.com/nsgo-dev/game/pkg/loot"
-	"github.com/nsgo-dev/game/pkg/spawn"
+	"github.com/nsgo-dev/nsgo-game/pkg/loot"
+	"github.com/nsgo-dev/nsgo-game/pkg/spawn"
 	"go.yaml.in/yaml/v3"
 )
 

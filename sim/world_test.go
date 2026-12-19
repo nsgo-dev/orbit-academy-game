@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/random/randomtest"
+	"github.com/nsgo-dev/nsgo-game/pkg/random/randomtest"
 )
 
 func chunkState(t *testing.T, w *World, k ChunkKey) ChunkState {

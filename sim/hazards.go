@@ -3,7 +3,7 @@ package sim
 import (
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/spawn"
+	"github.com/nsgo-dev/nsgo-game/pkg/spawn"
 )
 
 // The hazards make standing still a losing plan once a build has formed: the sigils fall on every player and must be stepped out of, and a human who stays in one place makes the swarm angrier and draws hunters (Data.Hazards).

@@ -4,7 +4,7 @@ id: games.nsgo.orbitacademy
 appVersion: 0.1.0
 origin:
   kind: template
-  source: github.com/nsgo-dev/game/template/puzzle2d
+  source: github.com/nsgo-dev/nsgo-game/template/puzzle2d
   path: puzzle2d
 window:
   title: 星环学院 · Orbit Academy

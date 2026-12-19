@@ -13,7 +13,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/sprite"
+	"github.com/nsgo-dev/nsgo-game/pkg/sprite"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/orbit-academy-game/sim"
 )

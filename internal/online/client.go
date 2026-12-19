@@ -67,7 +67,7 @@ type SecretStore interface {
 
 // Client is the device's guest account on the backend. Its methods block on the network: call them off the engine's goroutine. It is safe for concurrent use.
 //
-// It refreshes the session into tokens itself rather than through liveops.Account, which cannot create a guest and lives in a package whose other services (ads, purchases, analytics, cloud) add about 2.5 MiB to the WebAssembly the game ships (see the report on nsgo-dev/game).
+// It refreshes the session into tokens itself rather than through liveops.Account, which cannot create a guest and lives in a package whose other services (ads, purchases, analytics, cloud) add about 2.5 MiB to the WebAssembly the game ships (see the report on nsgo-dev/nsgo-game).
 type Client struct {
 	base    string
 	http    *http.Client

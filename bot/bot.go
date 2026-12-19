@@ -4,7 +4,7 @@ package bot
 import (
 	"math"
 
-	"github.com/nsgo-dev/game/pkg/random"
+	"github.com/nsgo-dev/nsgo-game/pkg/random"
 	"github.com/nsgo-dev/orbit-academy-game/sim"
 )
 

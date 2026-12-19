@@ -27,12 +27,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/online/accounts"
-	"github.com/nsgo-dev/game/pkg/online/accounts/authtoken"
-	accountsqlite "github.com/nsgo-dev/game/pkg/online/accounts/sqlitestore"
-	"github.com/nsgo-dev/game/pkg/online/backend"
-	"github.com/nsgo-dev/game/pkg/online/leaderboard/selfhost"
-	boardsqlite "github.com/nsgo-dev/game/pkg/online/leaderboard/selfhost/sqlitestore"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/accounts"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/accounts/authtoken"
+	accountsqlite "github.com/nsgo-dev/nsgo-game/pkg/online/accounts/sqlitestore"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/backend"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/leaderboard/selfhost"
+	boardsqlite "github.com/nsgo-dev/nsgo-game/pkg/online/leaderboard/selfhost/sqlitestore"
 )
 
 // The boards the game submits to and shows.

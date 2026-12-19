@@ -1,6 +1,6 @@
 # Orbit Academy architecture
 
-Orbit Academy is a single-player arena survival game written in Go with [NSGo](https://github.com/nsgo-dev/nsgo) and its game layer [`nsgo-dev/game`](https://github.com/nsgo-dev/game). It has three layers: deterministic rules (`sim/`), AI players that read only what a player could see (`bot/`), and a view that owns input, drawing, sound and saves (`internal/view/`). A small online backend keeps the leaderboards. [DESIGN.md](DESIGN.md) is the design contract for rules, numbers, screens and resources.
+Orbit Academy is a single-player arena survival game written in Go with [NSGo](https://github.com/nsgo-dev/nsgo) and its game layer [`nsgo-dev/nsgo-game`](https://github.com/nsgo-dev/nsgo-game). It has three layers: deterministic rules (`sim/`), AI players that read only what a player could see (`bot/`), and a view that owns input, drawing, sound and saves (`internal/view/`). A small online backend keeps the leaderboards. [DESIGN.md](DESIGN.md) is the design contract for rules, numbers, screens and resources.
 
 ## Code map
 

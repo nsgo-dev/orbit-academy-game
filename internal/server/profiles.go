@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nsgo-dev/game/pkg/online/accounts"
+	"github.com/nsgo-dev/nsgo-game/pkg/online/accounts"
 )
 
-// Profiles keeps the username each account shows in the rankings. An accounts.PublicDirectory normalizes, checks and claims the names; it lives in memory only, so Profiles writes every claim to a SQLite table and loads the table into a new directory as it opens. The directory has neither a store nor a way to drop a profile, so this is the game's own (see the report on nsgo-dev/game: PublicDirectory has no persistence).
+// Profiles keeps the username each account shows in the rankings. An accounts.PublicDirectory normalizes, checks and claims the names; it lives in memory only, so Profiles writes every claim to a SQLite table and loads the table into a new directory as it opens. The directory has neither a store nor a way to drop a profile, so this is the game's own (see the report on nsgo-dev/nsgo-game: PublicDirectory has no persistence).
 //
 // The database is opened through database/sql with the "sqlite" driver, the pure-Go modernc.org/sqlite one, which the accounts and leaderboard SQLite stores this package imports register.
 type Profiles struct {

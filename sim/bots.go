@@ -4,7 +4,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/nsgo-dev/game/pkg/random"
+	"github.com/nsgo-dev/nsgo-game/pkg/random"
 )
 
 // botSpec draws a bot's name, skin, tint, personality and a weapon set worth about power levels from the bot stream, evolving at most maxEvolved of its weapons. The bot plays by the rules the human does: its skin is never the human's, its set always holds its character's weapon, plays with its character's trait (by its skin) and gets the human's upgrades (MetaBonus).
