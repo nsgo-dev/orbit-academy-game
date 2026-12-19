@@ -6,6 +6,8 @@ on:
     branches:
       - main
   pull_request:
+    # A draft starts no job: its skipped checks count as passed, and marking it ready for review starts them. Converting it back to a draft cancels a run in progress.
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +20,7 @@ permissions:
 jobs:
   linux:
     name: Linux
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     # NSGO_TEST_RUNNER=cirun-linux moves this job to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's 20 shared runners; the run ID suffix ties each VM to its job, and fork pull requests get no repository variables and keep the hosted runner.
     runs-on: ${{ vars.NSGO_TEST_RUNNER && format('{0}--{1}', vars.NSGO_TEST_RUNNER, github.run_id) || 'ubuntu-24.04' }}
     timeout-minutes: 70
@@ -75,6 +78,7 @@ jobs:
 
   minigame:
     name: WeChat mini game
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     # NSGO_TEST_RUNNER moves this job to a Cirun Spot VM too.
     runs-on: ${{ vars.NSGO_TEST_RUNNER && format('{0}--{1}', vars.NSGO_TEST_RUNNER, github.run_id) || 'ubuntu-24.04' }}
     timeout-minutes: 30
@@ -133,6 +137,7 @@ jobs:
 
   macos:
     name: macOS
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: macos-15
     timeout-minutes: 70
     steps:
