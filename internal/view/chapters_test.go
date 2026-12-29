@@ -415,9 +415,10 @@ func checkCardText(t *testing.T, g *orbitGame, cards []core.Size) {
 				for ch := range g.data.Chapters {
 					d := &core.Drawing{}
 					g.drawChapterCard(d, core.Bounds{Size: size}, ch)
-					for _, op := range d.Ops {
-						if op.Kind == core.DrawFillText && op.Font.Size < 9 {
-							t.Errorf("%s, %v card of chapter %d (open %v): %q is set at %.1f points", l.tag, size, ch+1, open, op.Text, float32(op.Font.Size))
+					for i := range d.Ops {
+						op := &d.Ops[i]
+						if op.Kind == core.DrawFillText && d.OpFont(op).Size < 9 {
+							t.Errorf("%s, %v card of chapter %d (open %v): %q is set at %.1f points", l.tag, size, ch+1, open, d.OpText(op), float32(d.OpFont(op).Size))
 						}
 					}
 				}

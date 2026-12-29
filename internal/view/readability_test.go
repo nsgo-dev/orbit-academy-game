@@ -312,8 +312,10 @@ func TestWeaponInfoOnTouchAndController(t *testing.T) {
 		}
 		var shown bool
 		app.Advance(stepTime)
-		for _, op := range app.Find("game-canvas").Drawing.Ops {
-			if op.Kind == core.DrawFillText && op.Text == "奥术法球  Lv2" {
+		d := app.Find("game-canvas").Drawing
+		for i := range d.Ops {
+			op := &d.Ops[i]
+			if op.Kind == core.DrawFillText && d.OpText(op) == "奥术法球  Lv2" {
 				shown = true
 			}
 		}
@@ -328,8 +330,10 @@ func TestWeaponInfoOnTouchAndController(t *testing.T) {
 			t.Errorf("a phone's level pips are %v pt, readable, but the design shows numbers", r)
 		}
 		var number bool
-		for _, op := range app.Find("game-canvas").Drawing.Ops {
-			number = number || op.Kind == core.DrawFillText && op.Text == "Lv3"
+		d = app.Find("game-canvas").Drawing
+		for i := range d.Ops {
+			op := &d.Ops[i]
+			number = number || op.Kind == core.DrawFillText && d.OpText(op) == "Lv3"
 		}
 		if !number {
 			t.Error("the phone's slots do not show the level as a number")

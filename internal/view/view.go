@@ -63,6 +63,8 @@ func (g *orbitGame) view() core.Node {
 	}
 	g.actions.Attach(&gameView)
 	g.touch.Attach(&gameView)
+	// Attach makes the view claim the fingers the joystick takes, and a claimed finger presses nothing. The joystick's zone reaches under the menus and the HUD, whose buttons are pressed through this view, and no scroll view around it needs holding still.
+	gameView.Responder = nil
 	return gameView
 }
 

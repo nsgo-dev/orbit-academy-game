@@ -108,7 +108,7 @@ func shoot(t *testing.T, app *nsgotest.App, g *orbitGame, dev device, name strin
 		t.Fatal(err)
 	}
 	for i, op := range d.Ops {
-		for _, v := range [...]float32{op.X, op.Y, op.X1, op.Y1, op.X2, op.Y2, op.W, op.H, op.R, op.A, op.A0, op.A1, op.RY} {
+		for _, v := range [...]float32{op.X, op.Y, op.X1, op.Y1, op.X2, op.Y2, op.W, op.H} {
 			if math.IsNaN(float64(v)) || math.IsInf(float64(v), 0) {
 				t.Fatalf("%s on %s: op %d (%v) has a non-finite argument: %+v", name, dev.name, i, op.Kind, op)
 			}
