@@ -11,6 +11,9 @@ linux:
   summary: Top-down arena survival in a magic academy, with weapons that orbit you
   categories: [Game, ActionGame]
   license: MIT AND CC-BY-4.0
+sign:
+  # Sign macOS builds ad hoc: without an identity NSGo leaves them unsigned. Once a provisioning profile signs iPhone builds, remove this and pass -sign - to the macOS build instead, as it would replace the profile's identity.
+  identity: "-"
 # Match the first frame so iOS and Android 12+ do not flash a platform default splash.
 launch_screen:
   background: "#0b1020"
@@ -39,7 +42,7 @@ minigame:
   orientation: landscape
   # WeChat on iOS runs WebAssembly without a JIT outside its high-performance mode, which holds the game under 10 frames a second on an iPhone. The AppID must have the mode enabled on the MP platform for this to take effect.
   ios_high_performance: true
-  # The game draws no shaders; pkg/sprite only mentions one, which would put the screen on WebGL 2 and upload it as a texture every frame (nsgo-dev/nsgo#3119).
+  # The game draws no shaders; nsgo-game packages it links, such as pkg/postfx, only mention some, which would put the screen on WebGL 2 and upload it as a texture every frame (nsgo-dev/nsgo#3119).
   webgl: false
   # The main package holds the loader, the title art, the effects and the audio; the module goes in nsgo-app. The art every run draws from its first frame (internal/view/loading.go sharedSet) loads with the module, and so do the three chapter grounds (about 136 KiB together), which every chapter card draws when the chapter menu first opens; the rest loads the first time a run reads it. Every monster atlas and landmark is drawn in more than one chapter, so they share one subpackage, and each chapter's own decorations have their own.
   subpackages:

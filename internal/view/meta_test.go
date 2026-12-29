@@ -285,15 +285,16 @@ func TestShopTextStaysReadable(t *testing.T) {
 							default:
 								g.drawUpgradeDesc(d, b, u)
 							}
-							for _, op := range d.Ops {
+							for i := range d.Ops {
+								op := &d.Ops[i]
 								if op.Kind != core.DrawFillText {
 									continue
 								}
-								if op.Font.Size < 9 {
-									t.Errorf("%s, %v box of %s at rank %d: %q is set at %.1f points", l.tag, b.Size, u.ID, rank, op.Text, float32(op.Font.Size))
+								if d.OpFont(op).Size < 9 {
+									t.Errorf("%s, %v box of %s at rank %d: %q is set at %.1f points", l.tag, b.Size, u.ID, rank, d.OpText(op), float32(d.OpFont(op).Size))
 								}
-								if w := d.MeasureText(op.Text, op.Font); op.X+w > float32(b.Size.Width) {
-									t.Errorf("%s, %v box of %s at rank %d: %q runs to %.0f, out of the box", l.tag, b.Size, u.ID, rank, op.Text, op.X+w)
+								if w := d.MeasureText(d.OpText(op), d.OpFont(op)); op.X+w > float32(b.Size.Width) {
+									t.Errorf("%s, %v box of %s at rank %d: %q runs to %.0f, out of the box", l.tag, b.Size, u.ID, rank, d.OpText(op), op.X+w)
 								}
 							}
 						}
@@ -320,13 +321,14 @@ func TestLoadoutTraitStaysReadable(t *testing.T) {
 				d := &core.Drawing{}
 				l.TextDrawer(d, gameui.TextDrawParams{Bounds: core.Bounds{Size: size}, Text: l.Text, Font: l.Font, Color: l.Color, Align: l.TextAlign})
 				n := 0
-				for _, op := range d.Ops {
+				for i := range d.Ops {
+					op := &d.Ops[i]
 					if op.Kind != core.DrawFillText {
 						continue
 					}
 					n++
-					if op.Font.Size < 9 {
-						t.Errorf("%s, %s: %q is set at %.1f points", lang.tag, c.Skin, op.Text, float32(op.Font.Size))
+					if d.OpFont(op).Size < 9 {
+						t.Errorf("%s, %s: %q is set at %.1f points", lang.tag, c.Skin, d.OpText(op), float32(d.OpFont(op).Size))
 					}
 				}
 				if n == 0 || n > 3 {
@@ -412,9 +414,10 @@ func TestHeroChipsDrawBeforeTheirPortraits(t *testing.T) {
 				d := &core.Drawing{}
 				g.drawHeroChip(d, bounds, c, gameui.WidgetState{})
 				var out []string
-				for _, op := range d.Ops {
-					if op.ImageIndex > 0 {
-						out = append(out, d.Images[op.ImageIndex-1].URI)
+				for i := range d.Ops {
+					op := &d.Ops[i]
+					if n := d.OpImageIndex(op); n > 0 {
+						out = append(out, d.Images[n-1].URI)
 					}
 				}
 				return out
