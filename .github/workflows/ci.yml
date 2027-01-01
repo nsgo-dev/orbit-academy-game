@@ -23,6 +23,9 @@ jobs:
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 70
+    # Blacksmith's Linux machines set GOCACHEPROG to a build cache of theirs, which never returns a test's result.
+    env:
+      GOCACHEPROG: ""
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,8 +35,18 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-          cache: true
-          cache-dependency-path: go.sum
+          cache: false
+      # sim's whole-run balance tests take six minutes, and Go skips them while nothing they depend on changed: the key names what does, so their results are kept after each such change, where setup-go keeps only the first after an upgrade.
+      - name: Keep the build cache and the test results
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: go-${{ runner.os }}-${{ hashFiles('go.sum') }}-${{ hashFiles('go.mod', 'sim/**') }}
+          restore-keys: |
+            go-${{ runner.os }}-${{ hashFiles('go.sum') }}-
+            go-${{ runner.os }}-
       - name: Check
         run: go tool nsgo check
       # The sim package's whole-run balance tests, played in each of the three chapters, took 29 minutes on a hosted Linux runner before the starlight progression (#67) added its meta runs, and ran past 35 minutes after it.
@@ -147,8 +160,18 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-          cache: true
-          cache-dependency-path: go.sum
+          cache: false
+      # sim's whole-run balance tests take six minutes, and Go skips them while nothing they depend on changed: the key names what does, so their results are kept after each such change, where setup-go keeps only the first after an upgrade.
+      - name: Keep the build cache and the test results
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/Library/Caches/go-build
+          key: go-${{ runner.os }}-${{ hashFiles('go.sum') }}-${{ hashFiles('go.mod', 'sim/**') }}
+          restore-keys: |
+            go-${{ runner.os }}-${{ hashFiles('go.sum') }}-
+            go-${{ runner.os }}-
       - name: Check the macOS and iOS targets
         run: go tool nsgo check -target macos,ios
       # The sim package's whole-run balance tests, played in each of the three chapters, took 29 minutes on a hosted Linux runner before the starlight progression (#67) added its meta runs, and ran past 35 minutes after it.
