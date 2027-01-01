@@ -1,0 +1,7 @@
+# Runner labels actionlint does not know: Blacksmith's images (https://docs.blacksmith.sh/blacksmith-runners/overview#runner-tags).
+self-hosted-runner:
+  labels:
+    - blacksmith-2vcpu-ubuntu-2404
+    - blacksmith-4vcpu-ubuntu-2404
+    - blacksmith-8vcpu-ubuntu-2404
+    - blacksmith-6vcpu-macos-15
