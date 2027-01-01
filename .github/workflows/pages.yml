@@ -15,6 +15,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# On Blacksmith's Linux machines GOCACHEPROG serves Go's build cache from one every branch and pull request of the repository writes to, so the game this publishes is compiled without it.
+env:
+  GOCACHEPROG: ""
+
 jobs:
   build:
     name: Build
